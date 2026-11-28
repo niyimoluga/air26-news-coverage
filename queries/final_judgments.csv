@@ -1,0 +1,719 @@
+qid,cluster_id,grade,same_as,annotator,notes
+E01,2023-02-C00061,2,,uju,
+E01,2023-02-C00081,2,,uju,
+E01,2023-02-C05743,2,2023-02-C00081,uju,
+E01,2023-02-C00378,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C00604,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C06680,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C06629,0,,uju,
+E01,2023-02-C00721,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C04777,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C06273,0,,uju,
+E01,2023-02-C06286,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C06647,0,,uju,
+E01,2023-02-C00840,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C04568,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E01,2023-02-C06215,0,,uju,
+E02,2023-02-C00081,2,,uju,
+E02,2023-02-C00061,2,,uju,
+E02,2023-02-C05743,2,2023-02-C00081,uju,
+E02,2023-02-C00537,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C05248,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C06037,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C06542,0,,uju,
+E02,2023-02-C00999,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C02085,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C03045,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C02188,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C06777,0,,uju,
+E02,2023-02-C05401,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C06469,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E02,2023-02-C00480,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E03,2023-05-C00422,2,,uju,
+E03,2023-05-C02696,2,2023-05-C00422,uju,
+E03,2023-05-C03293,2,2023-05-C03292,uju,
+E03,2023-05-C04030,2,2023-05-C00422,uju,
+E03,2023-05-C01056,2,,uju,
+E03,2023-05-C03292,2,,uju,
+E03,2023-05-C01727,2,,uju,
+E03,2023-05-C02043,2,2023-05-C00422,uju,
+E03,2023-05-C01028,2,,uju,
+E03,2023-05-C04517,2,,uju,
+E03,2023-05-C02727,2,,uju,
+E03,2023-05-C00577,2,,uju,
+E03,2023-05-C04165,2,,uju,
+E04,2023-05-C03802,2,,uju,
+E04,2023-05-C03686,2,,uju,
+E04,2023-05-C03894,2,,uju,
+E04,2023-05-C04760,2,,uju,
+E04,2023-05-C04942,2,,uju,
+E04,2023-05-C04737,2,2023-05-C03894,uju,
+E04,2023-05-C04766,2,,uju,
+E04,2023-05-C04873,2,,uju,
+E04,2023-05-C03924,2,,uju,
+E04,2023-05-C04386,2,,uju,
+E04,2023-05-C03206,2,,uju,
+E04,2023-05-C04851,2,,uju,
+E04,2023-05-C01105,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E04,2023-05-C01388,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E04,2023-05-C05208,2,2023-05-C04851,uju,
+E05,2023-08-C00045,2,,uju,
+E05,2023-08-C02798,2,,uju,
+E05,2023-08-C03880,2,2023-08-C00045,uju,
+E05,2023-08-C04739,2,,uju,
+E05,2023-08-C01782,2,,uju,
+E05,2023-08-C02194,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E05,2023-08-C04680,0,,uju,
+E05,2023-08-C00209,2,,uju,
+E05,2023-08-C04118,2,2023-08-C01213,uju,
+E05,2023-08-C00282,2,,uju,
+E05,2023-08-C01213,2,,uju,
+E05,2023-08-C00225,2,,uju,
+E05,2023-08-C00512,2,,uju,
+E05,2023-08-C01316,2,,uju,
+E05,2023-08-C01427,2,2023-08-C00512,uju,
+E06,2023-08-C01303,2,,uju,
+E06,2023-08-C00597,2,,uju,
+E06,2023-08-C02249,2,2023-08-C01303,uju,
+E06,2023-08-C00916,2,,uju,
+E06,2023-08-C04632,2,,uju,
+E06,2023-08-C00105,0,,uju,
+E06,2023-08-C04539,0,,uju,
+E06,2023-08-C04735,0,,uju,
+E06,2023-08-C02973,0,,uju,
+E06,2023-08-C03508,0,,uju,
+E06,2023-08-C01087,0,,uju,
+E06,2023-08-C00577,0,,uju,
+E06,2023-08-C03798,0,,uju,
+E06,2023-08-C01406,0,,uju,
+E06,2023-08-C03320,0,,uju,
+E07,2024-04-C00038,2,,uju,
+E07,2024-04-C03666,2,,uju,
+E07,2024-04-C04960,2,,uju,
+E07,2024-04-C02323,2,,uju,
+E07,2024-04-C01747,2,,uju,
+E07,2024-04-C02480,2,,uju,
+E07,2024-04-C01682,2,,uju,
+E07,2024-04-C00999,2,,uju,
+E07,2024-04-C02218,2,,uju,
+E07,2024-04-C01107,0,,uju,
+E07,2024-04-C03039,0,,uju,
+E07,2024-04-C05117,0,,uju,
+E08,2024-04-C00977,2,,uju,
+E08,2024-04-C01657,2,,uju,
+E08,2024-04-C02005,0,,uju,
+E08,2024-04-C02699,2,,uju,
+E08,2024-04-C02316,0,,uju,
+E08,2024-04-C04171,2,2024-04-C00977,uju,
+E08,2024-04-C04192,2,2024-04-C01657,uju,
+E08,2024-04-C00672,2,,uju,
+E08,2024-04-C04793,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E08,2024-04-C05104,2,2024-04-C01657,uju,
+E08,2024-04-C03324,2,,uju,
+E08,2024-04-C03480,0,,uju,
+E08,2024-04-C02332,0,,uju,
+E08,2024-04-C00186,0,,uju,
+E08,2024-04-C03092,0,,uju,
+E09,2024-04-C00008,2,,uju,
+E09,2024-04-C00249,2,,uju,
+E09,2024-04-C02400,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E09,2024-04-C00072,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E09,2024-04-C04509,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E09,2024-04-C04390,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E09,2024-04-C04294,0,,uju,
+E09,2024-04-C00299,2,,uju,
+E09,2024-04-C03858,0,,uju,
+E09,2024-04-C02345,0,,uju,
+E09,2024-04-C03566,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E09,2024-04-C03634,0,,uju,
+E09,2024-04-C00393,0,,uju,
+E09,2024-04-C00881,0,,uju,
+E09,2024-04-C04592,0,,uju,
+E10,2024-02-C00009,2,,uju,
+E10,2024-02-C00083,2,,uju,
+E10,2024-02-C05705,2,2024-02-C00083,uju,
+E10,2024-02-C03711,2,,uju,
+E10,2024-02-C00630,2,,uju,
+E10,2024-02-C05794,2,,uju,
+E10,2024-02-C01963,2,2024-02-C05743,uju,
+E10,2024-02-C03885,2,,uju,
+E10,2024-02-C00334,2,,uju,
+E10,2024-02-C05743,2,,uju,
+E10,2024-02-C05516,2,2024-02-C00380,uju,
+E10,2024-02-C00380,2,,uju,
+E10,2024-02-C06538,2,2024-02-C03885,uju,
+E10,2024-02-C02270,2,,uju,
+E10,2024-02-C00889,2,,uju,
+E11,2024-08-C01074,2,,uju,
+E11,2024-08-C01247,2,,uju,
+E11,2024-08-C02988,2,,uju,
+E11,2024-08-C03809,2,2024-08-C01074,uju,
+E11,2024-08-C01402,2,2024-08-C01074,uju,
+E11,2024-08-C03214,2,2024-08-C01074,uju,
+E11,2024-08-C03094,2,2024-08-C01074,uju,
+E11,2024-08-C03799,2,2024-08-C01074,uju,
+E11,2024-08-C00818,2,,uju,
+E11,2024-08-C00995,2,,uju,
+E11,2024-08-C01180,2,,uju,
+E11,2024-08-C02734,2,2024-08-C01074,uju,
+E11,2024-08-C00608,2,,uju,
+E11,2024-08-C03263,2,2024-08-C01074,uju,
+E12,2024-08-C00752,2,,uju,
+E12,2024-08-C01063,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E12,2024-08-C02456,2,2024-08-C00752,uju,
+E12,2024-08-C03190,2,,uju,
+E12,2024-08-C03347,2,,uju,
+E12,2024-08-C02010,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E12,2024-08-C03727,2,2024-08-C00752,uju,
+E12,2024-08-C03815,2,2024-08-C03190,uju,
+E12,2024-08-C03209,2,2024-08-C00752,uju,
+E12,2024-08-C03775,2,2024-08-C03190,uju,
+E12,2024-08-C03086,2,2024-08-C00752,uju,
+E12,2024-08-C01470,2,2024-08-C00752,uju,
+E12,2024-08-C03259,2,2024-08-C00752,uju,
+E12,2024-08-C03081,2,2024-08-C00752,uju,
+E12,2024-08-C04068,2,2024-08-C00752,uju,
+E13,2024-06-C01728,2,2024-06-C00031,uju,
+E13,2024-06-C00031,2,,uju,
+E13,2024-06-C00276,2,2024-06-C00031,uju,
+E13,2024-06-C00604,2,,uju,
+E13,2024-06-C02013,2,,uju,
+E13,2024-06-C02926,2,,uju,
+E13,2024-06-C02968,2,,uju,
+E13,2024-06-C01057,2,2024-06-C03192,uju,
+E13,2024-06-C03193,0,,uju,
+E13,2024-06-C00117,2,,uju,
+E13,2024-06-C03192,2,,uju,
+E13,2024-06-C04155,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E13,2024-06-C01601,2,,uju,
+E13,2024-06-C00448,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E13,2024-06-C01607,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E14,2024-06-C04020,2,,uju,
+E14,2024-06-C02546,2,,uju,
+E14,2024-06-C03184,2,,uju,
+E14,2024-06-C03797,2,2024-06-C04020,uju,
+E14,2024-06-C00569,2,,uju,
+E14,2024-06-C03782,2,,uju,
+E14,2024-06-C02096,2,2024-06-C01493,uju,
+E14,2024-06-C01493,2,,uju,
+E14,2024-06-C03466,0,,uju,
+E14,2024-06-C03955,2,,uju,
+E14,2024-06-C03413,0,,uju,
+E14,2024-06-C03651,0,,uju,
+E14,2024-06-C03196,2,2024-06-C01493,uju,
+E14,2024-06-C00504,0,,uju,
+E14,2024-06-C00723,0,,uju,
+E15,2024-09-C00496,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E15,2024-09-C00063,2,,uju,
+E15,2024-09-C00601,2,,uju,
+E15,2024-09-C03260,2,,uju,
+E15,2024-09-C02406,2,,uju,
+E15,2024-09-C05146,2,2024-09-C00652,uju,
+E15,2024-09-C03660,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E15,2024-09-C01734,2,,uju,
+E15,2024-09-C00652,2,,uju,
+E15,2024-09-C00490,2,,uju,
+E15,2024-09-C03585,2,,uju,
+E15,2024-09-C04908,2,,uju,
+E16,2024-09-C00508,2,,uju,
+E16,2024-09-C00347,2,,uju,
+E16,2024-09-C01625,2,,uju,
+E16,2024-09-C04319,2,,uju,
+E16,2024-09-C02140,2,2024-09-C01625,uju,
+E16,2024-09-C01080,2,,uju,
+E16,2024-09-C02817,2,,uju,
+E16,2024-09-C01178,2,,uju,
+E16,2024-09-C02562,2,,uju,
+E16,2024-09-C02877,2,,uju,
+E16,2024-09-C02430,2,,uju,
+E16,2024-09-C04026,2,,uju,
+E16,2024-09-C00715,2,,uju,
+E16,2024-09-C00535,2,,uju,
+E16,2024-09-C04595,2,,uju,
+E17,2023-01-C01796,2,,uju,
+E17,2023-01-C00131,2,,uju,
+E17,2023-01-C00614,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E17,2023-01-C02868,0,,uju,
+E17,2023-01-C00609,0,,uju,
+E17,2023-01-C03220,0,,uju,
+E17,2023-01-C04794,0,,uju,
+E17,2023-01-C04386,0,,uju,
+E17,2023-01-C04420,0,,uju,
+E17,2023-01-C00023,0,,uju,
+E17,2023-01-C00725,0,,uju,
+E17,2023-01-C02477,0,,uju,
+E17,2023-01-C01709,0,,uju,
+E17,2023-01-C02463,0,2023-01-C02477,uju,
+E17,2023-01-C04404,0,,uju,
+E18,2023-09-C00199,2,,uju,
+E18,2023-09-C00877,2,,uju,
+E18,2023-09-C03632,2,,uju,
+E18,2023-09-C01833,0,,uju,
+E18,2023-09-C03975,2,2023-09-C00877,uju,
+E18,2023-09-C03797,0,,uju,
+E18,2023-09-C00626,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E18,2023-09-C04265,0,,uju,
+E18,2023-09-C00644,0,,uju,
+E18,2023-09-C03365,0,,uju,
+E18,2023-09-C00845,0,,uju,
+E18,2023-09-C00888,0,,uju,
+E18,2023-09-C00496,0,,uju,
+E18,2023-09-C00755,0,,uju,
+E18,2023-09-C02314,0,,uju,
+E19,2023-04-C00007,2,,uju,
+E19,2023-04-C04015,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C05345,2,,uju,
+E19,2023-04-C05353,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C04008,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C04005,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C03528,0,,uju,
+E19,2023-04-C03915,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C03999,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C00724,2,,uju,
+E19,2023-04-C05361,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C00701,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E19,2023-04-C02617,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C00299,2,,uju,
+E20,2023-04-C03807,0,,uju,
+E20,2023-04-C03985,2,,uju,
+E20,2023-04-C04016,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C02033,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C03967,2,,uju,
+E20,2023-04-C02997,0,,uju,
+E20,2023-04-C03999,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C04838,2,,uju,
+E20,2023-04-C02630,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C03856,0,,uju,
+E20,2023-04-C00115,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C02684,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E20,2023-04-C05345,0,,uju,
+E20,2023-04-C02562,0,,uju,
+E21,2023-07-C00316,2,,uju,
+E21,2023-07-C00649,2,,uju,
+E21,2023-07-C02061,2,,uju,
+E21,2023-07-C04854,2,2023-07-C02291,uju,
+E21,2023-07-C00187,2,,uju,
+E21,2023-07-C04032,2,,uju,
+E21,2023-07-C00331,2,,uju,
+E21,2023-07-C02291,2,,uju,
+E21,2023-07-C01378,2,,uju,
+E21,2023-07-C01367,2,,uju,
+E21,2023-07-C03683,2,,uju,
+E21,2023-07-C02634,2,2023-07-C03683,uju,
+E21,2023-07-C03878,2,2023-07-C02291,uju,
+E21,2023-07-C01877,2,,uju,
+E22,2023-07-C00049,2,,uju,
+E22,2023-07-C01877,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C01367,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C05095,0,,uju,
+E22,2023-07-C00401,2,,uju,
+E22,2023-07-C00914,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C01902,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C01378,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C00807,2,,uju,
+E22,2023-07-C05963,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C02366,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C03064,0,,uju,
+E22,2023-07-C03610,0,,uju,
+E22,2023-07-C00474,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E22,2023-07-C00958,2,,uju,
+E23,2023-10-C00073,2,,uju,
+E23,2023-10-C01001,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C04171,0,,uju,
+E23,2023-10-C03691,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01809,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01753,2,,uju,
+E23,2023-10-C04154,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01912,0,,uju,
+E23,2023-10-C01003,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01624,0,,uju,
+E23,2023-10-C01901,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01807,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E23,2023-10-C01661,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01912,2,,uju,
+E24,2023-10-C01789,0,,uju,
+E24,2023-10-C01001,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C03691,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01807,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C00759,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01463,0,,uju,
+E24,2023-10-C01003,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01809,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C04154,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01753,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01661,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C01901,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E24,2023-10-C02364,0,,uju,
+E24,2023-10-C01775,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E25,2024-06-C01497,2,,uju,
+E25,2024-06-C00037,2,,uju,
+E25,2024-06-C02129,2,,uju,
+E25,2024-06-C02632,2,2024-06-C02129,uju,
+E25,2024-06-C03432,2,,uju,
+E25,2024-06-C01683,2,2024-06-C01497,uju,
+E25,2024-06-C01840,2,,uju,
+E25,2024-06-C03197,2,,uju,
+E25,2024-06-C00634,2,,uju,
+E25,2024-06-C00038,2,2024-06-C02129,uju,
+E25,2024-06-C03419,2,,uju,
+E25,2024-06-C03040,2,,uju,
+E25,2024-06-C03688,2,,uju,
+E26,2024-06-C02358,2,,uju,
+E26,2024-06-C02945,2,2024-06-C02783,uju,
+E26,2024-06-C03902,2,,uju,
+E26,2024-06-C02783,2,,uju,
+E26,2024-06-C03316,2,,uju,
+E26,2024-06-C03905,2,,uju,
+E26,2024-06-C00271,2,,uju,
+E26,2024-06-C00761,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E26,2024-06-C01324,0,,uju,
+E26,2024-06-C02793,2,,uju,
+E26,2024-06-C02877,0,,uju,
+E26,2024-06-C00690,0,,uju,
+E26,2024-06-C03240,0,,uju,
+E26,2024-06-C04295,0,2024-06-C00690,uju,
+E27,2024-06-C00093,2,,uju,
+E27,2024-06-C01595,2,2024-06-C00093,uju,
+E27,2024-06-C01623,1,2024-06-C00104,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C00370,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C01306,0,,uju,
+E27,2024-06-C03146,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C00104,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C00138,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C02224,0,,uju,
+E27,2024-06-C00036,1,2024-06-C00104,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C02787,0,,uju,
+E27,2024-06-C00240,0,,uju,
+E27,2024-06-C01523,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E27,2024-06-C01528,0,,uju,
+E27,2024-06-C01439,0,,uju,
+E28,2024-05-C00085,2,,uju,
+E28,2024-05-C00173,2,,uju,
+E28,2024-05-C01910,2,,uju,
+E28,2024-05-C04164,2,,uju,
+E28,2024-05-C00707,2,,uju,
+E28,2024-05-C04658,2,,uju,
+E28,2024-05-C05071,2,2024-05-C00085,uju,
+E28,2024-05-C05473,2,,uju,
+E28,2024-05-C03889,2,,uju,
+E28,2024-05-C04390,2,2024-05-C03889,uju,
+E28,2024-05-C03338,2,,uju,
+E28,2024-05-C04663,2,2024-05-C00707,uju,
+E28,2024-05-C01949,2,,uju,
+E28,2024-05-C05095,2,,uju,
+E28,2024-05-C04666,2,,uju,
+E29,2024-05-C00322,2,,uju,
+E29,2024-05-C04929,2,,uju,
+E29,2024-05-C05945,2,,uju,
+E29,2024-05-C00723,2,2024-05-C04929,uju,
+E29,2024-05-C05313,2,,uju,
+E29,2024-05-C00160,2,,uju,
+E29,2024-05-C02015,2,2024-05-C03366,uju,
+E29,2024-05-C03444,2,,uju,
+E29,2024-05-C03366,2,,uju,
+E29,2024-05-C01732,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E29,2024-05-C01228,2,,uju,
+E29,2024-05-C05669,2,,uju,
+E29,2024-05-C04263,2,,uju,
+E30,2024-08-C01202,2,,uju,
+E30,2024-08-C02568,2,2024-08-C01202,uju,
+E30,2024-08-C03100,2,2024-08-C01202,uju,
+E30,2024-08-C03806,2,2024-08-C01202,uju,
+E30,2024-08-C02750,2,2024-08-C01202,uju,
+E30,2024-08-C03224,2,2024-08-C01202,uju,
+E30,2024-08-C03270,2,2024-08-C01202,uju,
+E30,2024-08-C04213,2,2024-08-C01202,uju,
+E30,2024-08-C03108,2,2024-08-C01202,uju,
+E30,2024-08-C02617,0,,uju,
+E30,2024-08-C00620,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E30,2024-08-C01191,2,,uju,
+E30,2024-08-C01452,0,,uju,
+E31,2024-08-C02440,2,,uju,
+E31,2024-08-C02885,0,,uju,
+E31,2024-08-C00595,0,,uju,
+E31,2024-08-C01080,0,,uju,
+E31,2024-08-C01288,0,,uju,
+E31,2024-08-C03491,0,,uju,
+E31,2024-08-C02619,0,,uju,
+E31,2024-08-C03764,0,,uju,
+E31,2024-08-C04001,0,,uju,
+E31,2024-08-C03448,0,,uju,
+E31,2024-08-C03744,0,,uju,
+E31,2024-08-C00604,0,,uju,
+E31,2024-08-C02557,0,,uju,
+E31,2024-08-C01799,0,,uju,
+E31,2024-08-C02131,0,,uju,
+E32,2024-12-C02161,2,,uju,
+E32,2024-12-C00358,2,,uju,
+E32,2024-12-C01433,2,,uju,
+E32,2024-12-C04478,2,,uju,
+E32,2024-12-C01263,2,,uju,
+E32,2024-12-C00365,2,,uju,
+E32,2024-12-C00223,2,2024-12-C00365,uju,
+E32,2024-12-C04601,2,,uju,
+E32,2024-12-C03118,2,2024-12-C04601,uju,
+E32,2024-12-C03301,2,,uju,
+E33,2024-12-C01473,2,,uju,
+E33,2024-12-C02666,2,,uju,
+E33,2024-12-C02514,2,,uju,
+E33,2024-12-C03681,2,,uju,
+E33,2024-12-C02999,2,2024-12-C02100,uju,
+E33,2024-12-C02100,2,,uju,
+E33,2024-12-C05284,2,,uju,
+E33,2024-12-C01888,2,,uju,
+E33,2024-12-C03480,2,,uju,
+E33,2024-12-C04173,2,,uju,
+E33,2024-12-C04326,2,2024-12-C02100,uju,
+E33,2024-12-C00138,2,2024-12-C01473,uju,
+E33,2024-12-C04229,2,2024-12-C02100,uju,
+E33,2024-12-C04618,2,,uju,
+E34,2024-12-C00394,2,,uju,
+E34,2024-12-C01162,2,,uju,
+E34,2024-12-C02105,2,,uju,
+E34,2024-12-C04228,2,2024-12-C00400,uju,
+E34,2024-12-C00400,2,,uju,
+E34,2024-12-C00712,2,,uju,
+E34,2024-12-C03353,0,,uju,
+E34,2024-12-C03528,2,,uju,
+E34,2024-12-C03454,2,,uju,
+E34,2024-12-C01038,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E34,2024-12-C01042,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E34,2024-12-C01555,0,,uju,
+E34,2024-12-C04796,0,,uju,
+E34,2024-12-C03257,0,,uju,
+E34,2024-12-C02139,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C00204,2,,uju,
+E35,2023-03-C02269,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C01040,2,,uju,
+E35,2023-03-C03432,2,,uju,
+E35,2023-03-C00176,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C00221,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C00213,2,,uju,
+E35,2023-03-C04309,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C00175,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C00302,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C02931,0,,uju,
+E35,2023-03-C02014,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C04839,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E35,2023-03-C01350,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C00307,2,,uju,
+E36,2023-03-C01207,2,,uju,
+E36,2023-03-C04309,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C00221,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C02402,2,2023-03-C00307,uju,
+E36,2023-03-C04296,0,,uju,
+E36,2023-03-C01913,0,,uju,
+E36,2023-03-C00302,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C01350,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C04839,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C00357,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C01230,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C02269,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C00175,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E36,2023-03-C00334,0,,uju,
+E37,2023-03-C00334,2,,uju,
+E37,2023-03-C00403,2,,uju,
+E37,2023-03-C00894,2,,uju,
+E37,2023-03-C02600,2,,uju,
+E37,2023-03-C02724,0,,uju,
+E37,2023-03-C00182,2,,uju,
+E37,2023-03-C02924,0,,uju,
+E37,2023-03-C00654,2,,uju,
+E37,2023-03-C03406,2,2023-03-C00182,uju,
+E37,2023-03-C03878,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E37,2023-03-C00307,0,,uju,
+E37,2023-03-C04348,2,2023-03-C00182,uju,
+E37,2023-03-C00302,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E37,2023-03-C01067,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E37,2023-03-C01393,0,,uju,
+E38,2023-03-C00091,2,,uju,
+E38,2023-03-C02467,2,2023-03-C00091,uju,
+E38,2023-03-C00884,2,2023-03-C00091,uju,
+E38,2023-03-C00221,0,,uju,
+E38,2023-03-C00175,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C04309,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C01207,2,,uju,
+E38,2023-03-C01913,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C00302,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C02269,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C00176,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C02994,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E38,2023-03-C00204,0,,uju,
+E38,2023-03-C01399,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E39,2024-12-C01540,2,,uju,
+E39,2024-12-C01149,2,2024-12-C01540,uju,
+E39,2024-12-C01365,2,2024-12-C01540,uju,
+E39,2024-12-C05265,2,,uju,
+E39,2024-12-C01083,2,2024-12-C01540,uju,
+E39,2024-12-C01541,2,,uju,
+E39,2024-12-C01154,2,2024-12-C01541,uju,
+E39,2024-12-C02524,2,,uju,
+E39,2024-12-C03604,2,2024-12-C01381,uju,
+E39,2024-12-C03782,2,,uju,
+E39,2024-12-C01381,2,,uju,
+E39,2024-12-C05295,2,,uju,
+E39,2024-12-C02974,2,,uju,
+E39,2024-12-C03586,2,,uju,
+E40,2023-09-C00002,2,,uju,
+E40,2023-09-C00212,2,2023-09-C00002,uju,
+E40,2023-09-C01050,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E40,2023-09-C04125,2,,uju,
+E40,2023-09-C02912,2,,uju,
+E40,2023-09-C04116,2,,uju,
+E40,2023-09-C01085,2,,uju,
+E40,2023-09-C03740,2,,uju,
+E40,2023-09-C00328,2,,uju,
+E40,2023-09-C01479,2,,uju,
+E40,2023-09-C01476,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E40,2023-09-C03152,2,,uju,
+E40,2023-09-C04106,2,,uju,
+E40,2023-09-C00107,2,,uju,
+E40,2023-09-C04074,2,,uju,
+E41,2023-09-C01092,2,,uju,
+E41,2023-09-C02548,2,,uju,
+E41,2023-09-C02850,0,,uju,
+E41,2023-09-C04125,2,,uju,
+E41,2023-09-C01782,2,,uju,
+E41,2023-09-C03161,2,,uju,
+E41,2023-09-C03333,2,,uju,
+E41,2023-09-C03723,0,,uju,
+E41,2023-09-C01510,2,,uju,
+E41,2023-09-C03115,2,,uju,
+E41,2023-09-C02207,0,,uju,
+E41,2023-09-C03071,0,,uju,
+E41,2023-09-C01514,0,,uju,
+E41,2023-09-C01871,0,,uju,
+E41,2023-09-C03547,2,,uju,
+E42,2023-12-C00267,2,,uju,
+E42,2023-12-C00255,2,,uju,
+E42,2023-12-C01194,2,,uju,
+E42,2023-12-C05837,2,2023-12-C02320,uju,
+E42,2023-12-C05263,2,2023-12-C02320,uju,
+E42,2023-12-C02320,2,,uju,
+E42,2023-12-C00542,2,2023-12-C00267,uju,
+E42,2023-12-C00769,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E42,2023-12-C02449,2,,uju,
+E42,2023-12-C00073,2,,uju,
+E42,2023-12-C00781,2,2023-12-C00267,uju,
+E42,2023-12-C02115,2,,uju,
+E42,2023-12-C02211,2,,uju,
+E42,2023-12-C02921,2,,uju,
+E42,2023-12-C04173,2,,uju,
+E43,2023-12-C00012,2,,uju,
+E43,2023-12-C01287,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C05599,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C05648,2,,uju,
+E43,2023-12-C05849,2,,uju,
+E43,2023-12-C05450,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C00582,0,,uju,
+E43,2023-12-C01524,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C02713,2,,uju,
+E43,2023-12-C05798,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C00515,2,,uju,
+E43,2023-12-C01663,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C02418,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E43,2023-12-C02079,2,2023-12-C01180,uju,
+E43,2023-12-C01180,2,,uju,
+E44,2023-12-C00760,2,,uju,
+E44,2023-12-C02896,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C02121,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C00505,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C02449,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C03540,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C02090,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C05298,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C02211,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C00267,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C00781,1,2023-12-C00267,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C00542,1,2023-12-C00267,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C00524,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C04173,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E44,2023-12-C01194,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E45,2024-04-C02843,2,,uju,
+E45,2024-04-C03299,2,2024-04-C02843,uju,
+E45,2024-04-C03684,2,2024-04-C02843,uju,
+E45,2024-04-C03706,0,,uju,
+E45,2024-04-C05171,0,2024-04-C03706,uju,
+E45,2024-04-C03859,2,2024-04-C02843,uju,
+E45,2024-04-C03327,2,2024-04-C02843,uju,
+E45,2024-04-C02883,2,,uju,
+E45,2024-04-C02968,2,2024-04-C02843,uju,
+E45,2024-04-C04944,2,2024-04-C02843,uju,
+E45,2024-04-C02537,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E45,2024-04-C00189,2,,uju,
+E45,2024-04-C03233,2,2024-04-C00189,uju,
+E45,2024-04-C04300,0,2024-04-C03706,uju,
+E45,2024-04-C01482,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E46,2024-04-C00152,2,,uju,
+E46,2024-04-C01337,2,,uju,
+E46,2024-04-C03044,2,,uju,
+E46,2024-04-C03354,2,2024-04-C00152,uju,
+E46,2024-04-C01493,2,,uju,
+E46,2024-04-C02339,2,,uju,
+E46,2024-04-C04824,2,,uju,
+E46,2024-04-C03975,2,,uju,
+E46,2024-04-C01394,2,2024-04-C00152,uju,
+E46,2024-04-C01808,2,,uju,
+E46,2024-04-C00884,2,,uju,
+E46,2024-04-C01025,2,,uju,
+E46,2024-04-C01392,2,,uju,
+E46,2024-04-C04714,2,,uju,
+E46,2024-04-C04754,2,,uju,
+E47,2024-07-C01248,2,,uju,
+E47,2024-07-C02298,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E47,2024-07-C04635,2,,uju,
+E47,2024-07-C01671,2,,uju,
+E47,2024-07-C02102,2,,uju,
+E47,2024-07-C04537,2,,uju,
+E47,2024-07-C00806,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E47,2024-07-C01653,2,,uju,
+E47,2024-07-C03391,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E47,2024-07-C03399,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E47,2024-07-C03409,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E47,2024-07-C02000,2,,uju,
+E47,2024-07-C02243,2,,uju,
+E47,2024-07-C03153,2,,uju,
+E47,2024-07-C04735,2,,uju,
+E48,2024-07-C01409,2,,uju,
+E48,2024-07-C02869,2,,uju,
+E48,2024-07-C04573,2,,uju,
+E48,2024-07-C02774,2,,uju,
+E48,2024-07-C04716,2,,uju,
+E48,2024-07-C01358,2,2024-07-C01409,uju,
+E48,2024-07-C01705,2,,uju,
+E48,2024-07-C01663,2,,uju,
+E48,2024-07-C03603,2,,uju,
+E48,2024-07-C00855,2,,uju,
+E48,2024-07-C01602,2,,uju,
+E48,2024-07-C00109,2,,uju,
+E48,2024-07-C01486,2,,uju,
+E48,2024-07-C02446,2,,uju,
+E48,2024-07-C00697,2,,uju,
+E49,2024-11-C00336,2,,uju,
+E49,2024-11-C00405,2,,uju,
+E49,2024-11-C00220,2,,uju,
+E49,2024-11-C04624,2,2024-11-C00336,uju,
+E49,2024-11-C03967,2,,uju,
+E49,2024-11-C02696,2,,uju,
+E49,2024-11-C03796,2,,uju,
+E49,2024-11-C00374,2,,uju,
+E49,2024-11-C00446,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E49,2024-11-C03978,2,,uju,
+E49,2024-11-C01991,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E49,2024-11-C00048,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E49,2024-11-C02215,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E50,2024-11-C00129,2,,uju,
+E50,2024-11-C02277,2,,uju,
+E50,2024-11-C03167,2,,uju,
+E50,2024-11-C03956,2,,uju,
+E50,2024-11-C01750,1,,uju,"Related background or an adjacent development, but not the specific event itself."
+E50,2024-11-C03514,2,,uju,
+E50,2024-11-C00347,2,,uju,
+E50,2024-11-C00767,2,2024-11-C00129,uju,
+E50,2024-11-C01314,2,,uju,
+E50,2024-11-C03383,2,,uju,
+E50,2024-11-C00133,2,,uju,
+E50,2024-11-C00845,2,,uju,
+E50,2024-11-C03792,2,2024-11-C00845,uju,
+E50,2024-11-C03022,2,2024-11-C00129,uju,
+E50,2024-11-C04133,2,,uju,

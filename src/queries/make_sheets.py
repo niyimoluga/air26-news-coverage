@@ -65,7 +65,7 @@ def init_sheets(candidates_path: Path, out_dir: Path, per_query: int, seed: int,
     print("       then run: python -m src.queries.make_sheets --mode collect")
 
 
-def collect(candidates_path: Path, out_dir: Path) -> None:
+def collect(candidates_path: Path, out_dir: Path, prefix: str = "") -> None:
     candidates = pd.read_csv(candidates_path)
     double_path = out_dir / _name(prefix, "double_candidates.csv")
     if not double_path.exists():
@@ -76,6 +76,11 @@ def collect(candidates_path: Path, out_dir: Path) -> None:
         if frame["grade"].isna().any() or (frame["grade"].astype(str).str.strip() == "").any():
             raise SystemExit(f"{name}: empty grades remain")
         frame["grade"] = pd.to_numeric(frame["grade"], errors="coerce")
+        bad = frame[~frame["grade"].isin([0, 1, 2])]
+        if len(bad):
+            raise SystemExit(f"{name}: {len(bad)} rows with grades outside 0/1/2, e.g. "
+                             f"{bad[['qid', 'cluster_id', 'grade']].head(5).values.tolist()}")
+        frame["grade"] = frame["grade"].astype(int)
 
     candidates[SLIM].to_csv(out_dir / _name(prefix, "judgments.csv"), index=False)
     double[SLIM].to_csv(out_dir / _name(prefix, "judgments_double.csv"), index=False)

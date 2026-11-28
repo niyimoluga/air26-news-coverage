@@ -9,8 +9,8 @@ P07,gunman in nightclub massacre expected to plead guilty,descriptive,2023-06,23
 P08,South Africa genocide case Israel International Court of Justice,entity,2024-01,24-Jan,2024-01-C00211,kob.com,olaniyi,pilot
 P09,veteran head coach parts ways with his NFL team after more than two decades,descriptive,2024-01,24-Jan,2024-01-C00951,keyt.com,olaniyi,pilot
 P10,congress leaders clash over spending deal as House conservatives push back,descriptive,2024-01,24-Jan,2024-01-C00544,ourquadcities.com,uju,pilot
-E01,NFL players disability benefits lawsuit league program,entity,2023-02,23-Feb,2023-02-C00061,npr.org,mehdi,eval
-E02,former professional players challenge the league over denied medical and disability support,descriptive,2023-02,23-Feb,2023-02-C00081,fox8live.com,mehdi,eval
+E01,NFL players disability benefits lawsuit league program,entity,2023-02,23-Feb,2023-02-C00061,npr.org,mehdi,dropped
+E02,former professional players challenge the league over denied medical and disability support,descriptive,2023-02,23-Feb,2023-02-C00081,fox8live.com,mehdi,dropped
 E03,Turkey Erdogan Islamic State leader killed Syria,entity,2023-05,23-May,2023-05-C00422,nbcwashington.com,mehdi,eval
 E04,failed regional bank is taken over and its deposits and assets are sold to a larger lender,descriptive,2023-05,23-May,2023-05-C03802,kob.com,mehdi,eval
 E05,Tropical Storm Idalia Florida evacuation forecast,entity,2023-08,23-Aug,2023-08-C00045,keyc.com,mehdi,eval
@@ -32,27 +32,27 @@ E20,teams use the later rounds to add college standouts and potential future sta
 E21,United States Women World Cup Lindsey Horan draw,entity,2023-07,23-Jul,2023-07-C00316,kstp.com,olaniyi,eval
 E22,national teams rely on emerging stars as the women’s international tournament unfolds,descriptive,2023-07,23-Jul,2023-07-C00049,sandiegouniontribune.com,olaniyi,eval
 E23,Philadelphia Phillies Miami Marlins MLB wild card,entity,2023-10,23-Oct,2023-10-C00073,wduv.com,olaniyi,eval
-E24,postseason baseball attendance reaches an unusual low at a playoff opener,descriptive,2023-10,23-Oct,2023-10-C01912,wcia.com,olaniyi,eval
+E24,postseason baseball attendance reaches an unusual low at a playoff opener,descriptive,2023-10,23-Oct,2023-10-C01912,wcia.com,olaniyi,dropped
 E25,Amy Yang KPMG Women PGA Championship victory,entity,2024-06,24-Jun,2024-06-C01497,kstp.com,olaniyi,eval
 E26,rain delay forces drivers to finish a major stock car race using wet weather tires,descriptive,2024-06,24-Jun,2024-06-C02358,ca.sports.yahoo.com,olaniyi,eval
-E27,historic hockey stick from a championship-clinching game sets a new auction record,descriptive,2024-06,24-Jun,2024-06-C00093,actionnewsjax.com,olaniyi,eval
+E27,historic hockey stick from a championship-clinching game sets a new auction record,descriptive,2024-06,24-Jun,2024-06-C00093,actionnewsjax.com,olaniyi,dropped
 E28,TikTok United States ban First Amendment court challenge,entity,2024-05,24-May,2024-05-C00085,kvcrnews.org,olaniyi,eval
 E29,scouting organization changes its identity as it seeks to become more inclusive,descriptive,2024-05,24-May,2024-05-C00322,time.com,olaniyi,eval
 E30,Katie Ledecky Paris Olympics 1500m gold medal,entity,2024-08,24-Aug,2024-08-C01202,kdlg.org,olaniyi,eval
-E31,consumer agency says online marketplace must recall dangerous goods sold by outside merchants,descriptive,2024-08,24-Aug,2024-08-C02440,wknofm.org,olaniyi,eval
+E31,consumer agency says online marketplace must recall dangerous goods sold by outside merchants,descriptive,2024-08,24-Aug,2024-08-C02440,wknofm.org,olaniyi,dropped
 E32,Luigi Mangione Karen Friedman Agnifilo defense lawyer,entity,2024-12,24-Dec,2024-12-C02161,kvnf.org,olaniyi,eval
 E33,Jamie Foxx Beverly Hills restaurant birthday dinner incident,entity,2024-12,24-Dec,2024-12-C01473,6abc.com,olaniyi,eval
 E34,lawmakers remove the country’s president after a controversial emergency rule declaration,descriptive,2024-12,24-Dec,2024-12-C00394,wdiy.org,olaniyi,eval
 E35,Florida Atlantic Owls NCAA Final Four first appearance,entity,2023-03,23-Mar,2023-03-C00204,binghamtonhomepage.com,uju,eval
-E36,Miami Hurricanes Texas Elite Eight comeback Final Four,entity,2023-03,23-Mar,2023-03-C00307,myfox8.com,uju,eval
+E36,Miami Hurricanes Texas Elite Eight comeback Final Four,entity,2023-03,23-Mar,2023-03-C00307,myfox8.com,uju,dropped
 E37,women’s basketball team advances to the national semifinals after a hard-fought tournament victory,descriptive,2023-03,23-Mar,2023-03-C00334,binghamtonhomepage.com,uju,eval
-E38,San Diego State Creighton NCAA Final Four victory,entity,2023-03,23-Mar,2023-03-C00091,binghamtonhomepage.com,uju,eval
+E38,San Diego State Creighton NCAA Final Four victory,entity,2023-03,23-Mar,2023-03-C00091,binghamtonhomepage.com,uju,dropped
 E39,television network agrees to contribute to a president-elect’s future library to resolve a defamation dispute,descriptive,2024-12,24-Dec,2024-12-C01540,latimes.com,uju,eval
 E40,Europe Ryder Cup Hovland Aberg golf partnership,entity,2023-09,23-Sep,2023-09-C00002,wpxi.com,uju,eval
 E41,European golfers build a commanding advantage over their rivals in team competition,descriptive,2023-09,23-Sep,2023-09-C01092,krqe.com,uju,eval
 E42,Harvard Claudine Gay antisemitism testimony president,entity,2023-12,23-Dec,2023-12-C00267,wdtv.com,uju,eval
 E43,Ukrainian leader presses foreign allies for additional military support,descriptive,2023-12,23-Dec,2023-12-C00012,capeandislands.org,uju,eval
-E44,faculty members rally behind university leader after congressional testimony draws criticism,descriptive,2023-12,23-Dec,2023-12-C00760,upmatters.com,uju,eval
+E44,faculty members rally behind university leader after congressional testimony draws criticism,descriptive,2023-12,23-Dec,2023-12-C00760,upmatters.com,uju,dropped
 E45,Baltimore Francis Scott Key Bridge collapse economic impact,entity,2024-04,24-Apr,2024-04-C02843,wwno.org,uju,eval
 E46,aid groups suspend relief work after their staff are killed in an airstrike,descriptive,2024-04,24-Apr,2024-04-C00152,whec.com,uju,eval
 E47,Keir Starmer Rishi Sunak UK election campaign,entity,2024-07,24-Jul,2024-07-C01248,abcnews.go.com,uju,eval
@@ -61,11 +61,19 @@ E49,Justin Trudeau Donald Trump Mar-a-Lago tariffs meeting,entity,2024-11,24-Nov
 E50,rebels enter a major city as government forces struggle to regain control,descriptive,2024-11,24-Nov,2024-11-C00129,kob.com,uju,eval
 R01,San Diego State Creighton NCAA Final Four victory,entity,2023-03,23-Mar,2023-03-C00091,binghamtonhomepage.com,uju,reserve
 R02,First Citizens takes over failed Silicon Valley Bank deposits loans,entity,2023-03,23-Mar,2023-03-C00228,azfamily.com,olaniyi,reserve
-R03,Erdogan Turkish forces Islamic State chief killing,entity,2023-05,23-May,2023-05-C01727,newschainonline.com,mehdi,reserve
+R03,Erdogan Turkish forces Islamic State chief killing,entity,2023-05,23-May,2023-05-C01727,newschainonline.com,mehdi,promoted
 R04,European team extends its advantage during the weekend’s international golf competition,descriptive,2023-09,23-Sep,2023-09-C02896,k99online.com,uju,reserve
 R05,Harvard Claudine Gay congressional testimony leadership decision,entity,2023-12,23-Dec,2023-12-C00505,kristv.com,olaniyi,reserve
 R06,president makes urgent appeal for additional military assistance during ongoing invasion,descriptive,2023-12,23-Dec,2023-12-C02290,kanw.com,mehdi,reserve
-R07,Trump Supreme Court presidential immunity election case,entity,2024-02,24-Feb,2024-02-C00380,wrtv.com,uju,reserve
+R07,Trump Supreme Court presidential immunity election case,entity,2024-02,24-Feb,2024-02-C00380,wrtv.com,uju,promoted
 R08,friends describe the accused executive killer before his arrest and court proceedings,descriptive,2024-12,24-Dec,2024-12-C01279,nbcdfw.com,mehdi,reserve
 R09,actor receives medical treatment after an altercation at a restaurant birthday gathering,descriptive,2024-12,24-Dec,2024-12-C02100,nbcconnecticut.com,olaniyi,reserve
 R10,television network agrees to pay toward a president-elect’s library to settle a defamation lawsuit,descriptive,2024-12,24-Dec,2024-12-C01540,latimes.com,uju,reserve
+E51,Trump Supreme Court presidential immunity election case,entity,2024-02,Feb-24,2024-02-C00380,wrtv.com,mehdi,eval
+E52,Erdogan Turkish forces Islamic State chief killing,entity,2023-05,May-23,2023-05-C01727,newschainonline.com,mehdi,eval
+E53,Kansas City Chiefs Super Bowl victory celebration,entity,2024-02,Feb-24,2024-02-C00400,wrtv.com,olaniyi,eval
+E54,reelection campaign reverses course and joins popular short-video app critics call a security risk,descriptive,2024-02,Feb-24,2024-02-C00112,hawaiipublicradio.org,olaniyi,eval
+E55,gunfire in a major city's transit station leaves a commuter dead and several others hurt,descriptive,2024-02,Feb-24,2024-02-C03781,y100fm.com,uju,eval
+E56,prosecutors decline to bring charges against a woman who suffered a miscarriage at home,descriptive,2024-01,Jan-24,2024-01-C00050,turnto23.com,uju,eval
+E57,former president's cable news town hall draws a larger television audience than his rivals' debate,descriptive,2024-01,Jan-24,2024-01-C00129,toronto.citynews.ca,mehdi,eval
+E58,quarterback prospects go early while others wait on the second night of the league's annual draft,descriptive,2023-04,Apr-23,2023-04-C00724,startribune.com,olaniyi,eval
