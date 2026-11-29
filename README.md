@@ -28,7 +28,7 @@ submission).
 - [x] P6 tooling: S3/S4 + 24-month runner + richness seed shortlist (192 seeds)
 - [x] P6 query allocation: 50 queries over 19 months, 25 entity / 25 descriptive (`queries/query_allocation.csv`)
 - [x] P6 50 evaluation queries + 10 reserve written and checked (`scripts/check_queries.py`)
-- [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 95 % BM25/S3, 100 % dense/hybrid
+- [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 93.3 % BM25, 100 % dense/S3/hybrid
 - [x] P7 final pool: 718 candidates + 150 double; 8 weak queries replaced by **E51–E58**
 - [x] P7 annotation: **829 main + 150 double** graded; κ = **0.817** (quadratic 0.905)
 - [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
@@ -172,8 +172,8 @@ Median latency per query (L40S, 3 months, 100 candidates):
 | Cross-encoder (S3) | 116.5 ms |
 | Hybrid RRF (S4) | 12.7 ms |
 
-The cross-encoder is ~10x denser retrieval because it scores 100 query-document
-pairs per query; the hybrid number includes both base runs plus fusion.
+The cross-encoder is ~10x slower than dense retrieval because it scores 100
+query-document pairs per query; the hybrid number includes both base runs plus fusion.
 
 ## Pilot evaluation (P5)
 
@@ -256,30 +256,21 @@ relevant docs per query. Unjudged clusters are simply absent (non-relevant).
 needs `query_id`, `doc_id`, `relevance` (+ `iteration`). `src/eval/metrics.py`
 renames the run files accordingly.
 
-## Base results (P9 preview)
+## Base systems
 
-`python -m src.eval.metrics` on the four base systems (60 queries):
+`python -m src.eval.metrics` on the four base systems. `nDCG@10` is over all 50
+evaluation queries; the coverage metrics use the core 47 with ≥3 relevant
+stories.
 
-| System | nDCG@10 | α-nDCG@10 | StRecall@10 |
+| System | nDCG@10 (n=50) | α-nDCG@10 (n=47) | StRecall@10 (n=47) |
 |---|---|---|---|
-| BM25 (S1) | 0.888 | 0.576 | 0.416 |
-| Dense (S2) | 0.906 | 0.557 | 0.382 |
-| Cross-encoder (S3) | 0.921 | 0.600 | 0.438 |
-| Hybrid (S4) | 0.931 | 0.595 | 0.427 |
+| BM25 (S1) | 0.888 | 0.559 | 0.389 |
+| Dense (S2) | 0.906 | 0.546 | 0.364 |
+| Cross-encoder (S3) | 0.923 | 0.602 | 0.432 |
+| Hybrid (S4) | 0.931 | 0.577 | 0.401 |
 
-This is the project's central observation in one table: relevance is high
-(0.89–0.93) while story recall is low (0.38–0.44). A first story-cap preview on
-BM25 (top-50 candidates, exact-Jaccard grouping) moves the trade-off:
-
-| Metric | BM25 base | BM25 + story cap |
-|---|---|---|
-| nDCG@10 | 0.888 | 0.740 |
-| α-nDCG@10 | 0.576 | 0.712 |
-| StRecall@10 | 0.416 | 0.700 |
-| Distinct relevant stories in top-10 | 2.50 | 4.17 |
-
-Coverage more than doubles at a relevance cost of ~0.15 nDCG. The full grid
-(outlet cap, earliness, λ tuning on the pilot) is P8.
+This is the project's central observation: relevance is high (0.89–0.93) while
+story recall is low (0.36–0.43). The rerankers and the full grid are in P8.
 
 ## Rerankers (P8)
 
@@ -298,10 +289,10 @@ default. This is a deviation from the plan, which said to tune both.
 
 ### Main results
 
-All four systems × seven methods. `nDCG@10` uses all 50 evaluation queries;
-the coverage metrics use the **core 47** queries with ≥3 relevant stories
-(E17, E23 and E30 have 2, so a coverage metric is not meaningful there).
-`Judged@10` uses all 50. The full CSV is `results/metrics/reranked_metrics.csv`.
+All four systems × seven methods. `nDCG@10` and `Judged@10` use all 50
+evaluation queries; the coverage metrics use the **core 47** queries with ≥3
+relevant stories (E17, E23 and E30 have 2, so a coverage metric is not
+meaningful there). Full CSV: `results/metrics/reranked_metrics.csv`.
 
 | System | Method | nDCG@10 (n=50) | a-nDCG@10 (n=47) | StRecall@10 (n=47) | Redundancy@10 (n=47) | Judged@10 (n=50) |
 |---|---|---|---|---|---|---|
@@ -319,13 +310,13 @@ the coverage metrics use the **core 47** queries with ≥3 relevant stories
 | dense | outlet_cap_m3 | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
 | dense | earliness | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
 | dense | combo | 0.736 | 0.688 | 0.630 | 0.235 | 0.921 |
-| crossencoder | none | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
-| crossencoder | story_cap | 0.763 | 0.742 | 0.699 | 0.218 | 0.920 |
-| crossencoder | outlet_cap_m1 | 0.933 | 0.607 | 0.437 | 0.630 | 0.992 |
-| crossencoder | outlet_cap_m2 | 0.923 | 0.597 | 0.428 | 0.630 | 0.988 |
-| crossencoder | outlet_cap_m3 | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
-| crossencoder | earliness | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
-| crossencoder | combo | 0.767 | 0.747 | 0.708 | 0.218 | 0.924 |
+| crossencoder | none | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
+| crossencoder | story_cap | 0.757 | 0.737 | 0.701 | 0.215 | 0.894 |
+| crossencoder | outlet_cap_m1 | 0.927 | 0.607 | 0.437 | 0.634 | 0.986 |
+| crossencoder | outlet_cap_m2 | 0.923 | 0.601 | 0.430 | 0.634 | 0.986 |
+| crossencoder | outlet_cap_m3 | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
+| crossencoder | earliness | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
+| crossencoder | combo | 0.761 | 0.742 | 0.709 | 0.215 | 0.896 |
 | hybrid | none | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
 | hybrid | story_cap | 0.781 | 0.742 | 0.693 | 0.243 | 0.941 |
 | hybrid | outlet_cap_m1 | 0.932 | 0.578 | 0.397 | 0.632 | 0.990 |
@@ -334,8 +325,8 @@ the coverage metrics use the **core 47** queries with ≥3 relevant stories
 | hybrid | earliness | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
 | hybrid | combo | 0.782 | 0.744 | 0.695 | 0.243 | 0.942 |
 
-* The story cap roughly doubles story recall (0.36–0.42 → 0.64–0.70) and cuts
-  redundancy by two thirds (0.62–0.65 → 0.22–0.24), at a cost of 0.14–0.17
+* The story cap roughly doubles story recall (0.36–0.43 → 0.63–0.70) and cuts
+  redundancy by two thirds (0.62–0.65 → 0.22–0.24), at a cost of 0.15–0.17
   nDCG. Part of the nDCG cost is by construction: every copy of a relevant story
   counts as a relevant document, so removing copies removes "relevant"
   documents from the top 10. α-nDCG, the metric this project argues for, rises.
@@ -343,48 +334,63 @@ the coverage metrics use the **core 47** queries with ≥3 relevant stories
   outlets can carry one identical text, so capping hosts does not remove story
   redundancy. This is the direct evidence for the "many outlets, one story"
   claim. m = 1 is occasionally a hair better than m = 2/3 on nDCG (bm25 0.894,
-  crossencoder 0.933) but never moves coverage.
+  crossencoder 0.927) but never moves coverage.
 * The combo equals story cap + outlet cap at λ = 0.
+* **Effective sources move the other way.** The story cap reduces
+  EffectiveSources@10 by 0.48 on average (pooled, CI −0.88 … −0.09; Holm
+  p = 0.66, so not significant after correction). Capping stories can
+  concentrate the remaining slots on fewer outlets. Story diversity and source
+  diversity are different things; the project measures both.
 
 ### Statistics
 
 Paired t-tests on per-query differences, bootstrap 95 % CIs (10,000 resamples),
 Holm correction per metric family, and a paired randomization test (10,000 sign
-flips). Full table: `results/metrics/stats_tests.csv`.
+flips). **Unit of analysis:** the pooled rows average each query's difference
+over the four systems first, so `n` is the number of queries (50 or 47), not
+4 × 50 independent observations. Per-system rows are in
+`results/metrics/stats_tests.csv`.
 
-| Comparison (mean over 4 systems) | Δ | 95 % CI | Holm p |
+| Comparison (pooled over systems) | Δ | 95 % CI | Holm p |
 |---|---|---|---|
-| story cap vs base, α-nDCG@10 (core) | +0.15 | +0.10 … +0.20 | < 0.001 |
-| story cap vs base, StRecall@10 (core) | +0.29 | +0.22 … +0.35 | < 0.001 |
-| story cap vs base, Redundancy@10 (core) | −0.40 | −0.47 … −0.34 | < 0.001 |
-| story cap vs base, nDCG@10 (all) | −0.16 | −0.21 … −0.11 | < 0.001 |
-| outlet cap m=2 vs base, any coverage metric | ≈ 0 | −0.00 … +0.01 | 1.0 |
-| dense / cross-encoder / hybrid vs BM25, any metric | small | crosses 0 | ≥ 0.43 |
+| story cap vs base, α-nDCG@10 (n=47) | +0.150 | +0.118 … +0.184 | < 0.001 |
+| story cap vs base, StRecall@10 (n=47) | +0.284 | +0.239 … +0.329 | < 0.001 |
+| story cap vs base, Redundancy@10 (n=47) | −0.406 | −0.463 … −0.350 | < 0.001 |
+| story cap vs base, Earliest@10 (n=47) | +0.144 | +0.085 … +0.207 | 0.0008 |
+| story cap vs base, nDCG@10 (n=50) | −0.158 | −0.211 … −0.107 | < 0.001 |
+| outlet cap m=2 vs base, any metric | ≈ 0 | crosses 0 | 1.0 |
+| combo vs base, α-nDCG@10 (n=47) | +0.150 | +0.117 … +0.184 | < 0.001 |
 
-The retriever choice is **not** significant on these metrics with 50 queries;
-the reranking choice is. That is consistent with the project's framing: the
-coverage problem is not solved by picking a better retriever.
+There is **no detectable difference** between the four retrievers on any metric
+(each vs BM25, Holm p ≥ 0.43; CIs cross zero). Non-significance is not
+equivalence: with 50 queries the test cannot rule out small differences. The
+reranking effect is an order of magnitude larger than the retriever differences.
 
-### RQ3: when is the trade free?
+### RQ3: when is the trade favourable?
 
-Effect of the story cap by event size (mean over systems; `n_stories` is the
-number of relevant stories after the `same_as` merge):
+Define "free" as **the α-nDCG gain exceeding the nDCG loss**. The story cap
+costs nDCG at every event size, so "free" never means zero cost. Effect of the
+cap by event size (mean over systems; `n_stories` is the number of relevant
+stories after the `same_as` merge):
 
 | Relevant stories | nDCG base → cap | α-nDCG base → cap | StRecall base → cap |
 |---|---|---|---|
-| 2 (3 queries) | 0.927 → 0.466 | 0.775 → 0.599 | 0.750 → 0.750 |
-| 3–5 | 0.831 → 0.532 | 0.517 → 0.617 | 0.434 → 0.815 |
-| 6–10 | 0.929 → 0.856 | 0.589 → 0.748 | 0.409 → 0.668 |
-| > 10 | 0.957 → 0.858 | 0.583 → 0.783 | 0.317 → 0.557 |
+| 2 (3 queries, exploratory) | 0.927 → 0.466 | 0.775 → 0.599 | 0.750 → 0.750 |
+| 3–5 | 0.834 → 0.529 | 0.520 → 0.615 | 0.440 → 0.815 |
+| 6–10 | 0.929 → 0.859 | 0.591 → 0.750 | 0.411 → 0.673 |
+| > 10 | 0.955 → 0.849 | 0.584 → 0.775 | 0.317 → 0.549 |
 
-The trade is **harmful for 2-story events** (both nDCG and α-nDCG fall: there
-is no other story to fill the freed slots) and **favourable from 6 stories up**,
-where α-nDCG gains 0.16–0.20 for a 0.07–0.10 nDCG cost. This is the predicted
-interaction from the design document, and the per-query scatter
-(`results/figures/fig_tradeoff.png`) shows the same shape.
+The 2-story row is **exploratory**: only E17, E23 and E30, and they are outside
+the 47-query core. With that caveat, the pattern is that the cap is harmful for
+2-story events (both metrics fall: there is no other story to fill the freed
+slots) and favourable from 6 stories up, where the α-nDCG gain (0.16–0.19)
+exceeds the nDCG loss (0.07–0.11). The per-query scatter
+(`results/figures/fig_tradeoff.png`) shows the same shape: most points in the
+upper-left (nDCG cost, α-nDCG gain), dark points (2–3 stories) in the
+lower-left, light points (10+) gaining 0.3–0.55 α-nDCG.
 
 By query style (mean over systems): entity queries start higher on nDCG
-(0.958 vs 0.865) and end slightly higher after the cap (0.788 vs 0.722);
+(0.957 vs 0.867) and end slightly higher after the cap (0.789 vs 0.719);
 α-nDCG gains are similar (entity +0.14, descriptive +0.12). The cap does not
 favour one style.
 
@@ -408,56 +414,21 @@ deployment that checks event breadth before capping.
 
 | Component | Device | Median |
 |---|---|---|
-| BM25 (S1) | GPU (L40S) | 0.93 ms |
-| Dense (S2) | GPU (L40S) | 14.45 ms |
-| Cross-encoder (S3) | GPU (L40S) | 126.8 ms |
-| Hybrid RRF (S4) | GPU (L40S) | 16.1 ms |
-| Story cap | CPU | 12.3 ms |
-| Outlet cap (m=2) | CPU | 0.65 ms |
-| Earliness | CPU | 12.8 ms |
-| Combo | CPU | 19.5 ms |
-| Cross-encoder | CPU | 1217 ms |
+| BM25 (S1) | GPU (L40S) | 0.92 ms |
+| Dense (S2) | GPU (L40S) | 16.0 ms |
+| Cross-encoder (S3) | GPU (L40S) | 126.0 ms |
+| Hybrid RRF (S4) | GPU (L40S) | 17.3 ms |
+| Story cap | CPU | 13.3 ms |
+| Outlet cap (m=2) | CPU | 0.63 ms |
+| Earliness | CPU | 14.6 ms |
+| Combo | CPU | 20.4 ms |
+| Cross-encoder | CPU | 970 ms |
 
 Base systems are median-of-5 on the GPU (`results/runs/latency.csv`); the
-rerankers are timed here on the evaluation queries (200 query-system pairs); the
-CPU cross-encoder is a 10-query sample. The story cap costs ~12 ms/query on CPU
+rerankers are timed on the evaluation queries (200 query-system pairs); the CPU
+cross-encoder is a 10-query sample. The story cap costs ~13 ms/query on CPU
 (exact-Jaccard grouping of 50 candidates) and needs no GPU, so the fix is
 deployable next to any retriever.
-
-### Earliness is a null result on this sample
-
-Every λ in the grid gives identical numbers, and the pre-registered rule selects
-**λ = 0** (flat curve, tie → smaller λ). Cause: `publish_date` is day-granular
-and syndicated copies of a story are published the same day, so `age = 0` and
-`earliness = 1.0` for every candidate (measured: 0.0 % of candidates have
-earliness < 1). A day-granular earliness prior cannot act inside a
-one-crawl-batch pool. The metric `Earliest@10` still varies (0.675 on the pilot)
-because it compares stories, not copies. Future work: sub-day timestamps, or a
-cross-story earliness defined against the earliest candidate in the list.
-
-### Oracle gap
-
-| System | Online story cap StRecall | Oracle story cap StRecall | Gap |
-|---|---|---|---|
-| BM25 | 0.700 | 0.736 | 0.036 |
-| Dense | 0.637 | 0.698 | 0.061 |
-| Cross-encoder | 0.707 | 0.747 | 0.040 |
-| Hybrid | 0.692 | 0.742 | 0.050 |
-
-The online near-duplicate detection recovers most of the oracle's coverage; the
-residual gap is the cost of not knowing the true clusters. `dedup_earliest`
-(one document per cluster at index time) matches the oracle almost exactly.
-Both ablations are written to `results/runs_oracle/` and `results/runs_dedup/`
-and are never mixed into the main table.
-
-### Judged@10
-
-Base runs: 0.986–0.994. Story cap and combo: **0.908–0.941**, above the 90 %
-threshold, so no third pooling round is needed. The drop is expected: the cap
-promotes documents from ranks 11–50 into the top 10, and only the top-10
-clusters of each system were judged. Those unjudged documents count as
-non-relevant, which mildly penalises the rerankers; the true coverage gain is
-therefore if anything slightly larger than reported.
 
 ## Full run (P6): 60 queries, 24 months
 
@@ -467,18 +438,20 @@ its own month's pool. Output: **6,000 rows per system** (60 × top-100).
 
 | System | Seed in top-100 | Median latency | Median seed rank |
 |---|---|---|---|
-| BM25 (S1) | 95 % (57/60) | 0.86 ms | 3 |
-| Dense (S2) | 100 % (60/60) | 12.0 ms | 5 |
-| Cross-encoder (S3) | 95 % (57/60) | 117.1 ms | 3 |
-| Hybrid RRF (S4) | 100 % (60/60) | 13.1 ms | 3 |
+| BM25 (S1) | 93.3 % (56/60) | 0.92 ms | 4.5 |
+| Dense (S2) | 100 % (60/60) | 16.0 ms | 6 |
+| Cross-encoder (S3) | 100 % (60/60) | 126.0 ms | 5.5 |
+| Hybrid RRF (S4) | 100 % (60/60) | 17.3 ms | 3.5 |
 
-Three queries miss the seed for BM25 and the cross-encoder: P09 (Belichick,
-BM25 rank 305) and two descriptive queries whose seeds sit outside the top-100.
-That is the 80 % threshold doing its job, not a bug. Top-10 overlap between
-systems is 35–67 %, so the four lists really differ.
+Four queries miss the seed for **BM25 only**: E37, E10, E55 and P09. They are
+descriptive queries whose wording does not overlap the article (P09: "veteran
+head coach parts ways…" vs "Bill Belichick is out in New England"). The
+cross-encoder reranks the dense list, so its recall matches dense. That is the
+80 % threshold doing its job, not a bug. Top-10 overlap between systems is
+35–67 %, so the four lists really differ.
 
 The 0.4 ms BM25 figure in the pilot table above is the 3-month pilot; the full
-24-month run is 0.86 ms (larger monthly pools).
+24-month run is 0.92 ms (larger monthly pools).
 
 ## Final annotation (P7) — done
 
@@ -535,21 +508,25 @@ here before the final submission.
 - The pilot candidate pool is built from **S1/S2 only**. It is used only to
   tune the reranker settings; the final pool uses S1–S4 and is never used for
   the pilot κ.
-- **Cross-encoder input (open).** The design document says S3 reranks the
-  top-100 of **S2 (dense)**; the code reranks the top-100 of **BM25**
-  (`src/retrieval/crossencoder.py`, `--base bm25`). Pick one and align code or
-  document. The pilot numbers above were produced with the BM25 base.
-- **Pool size (open).** The design document estimates ~900 cluster decisions
-  (750 evaluation + 150 pilot). The actual final pool is **718 evaluation +
-  150 double-judged = 868 decisions**, and the 10 pilot queries are not in the
-  final pool. Update the document's estimate or cite the real count.
-- **Reserve duplicates (open).** `R01` is an exact duplicate of `E38` (same seed
-  cluster `2023-03-C00091`, text similarity 1.00) and `R10` is a near-duplicate
-  of `E39` (0.81). Replace or re-seed them before using the reserves.
-- **Query months.** The 50 evaluation queries cover **19** of the 24 months
-  (not 22 as an earlier draft said). Five months have no evaluation query:
-  **2023-06, 2023-11, 2024-01, 2024-03, 2024-10**; the remaining reserves do not
-  cover them either. State the 19/24 coverage as a limitation.
+- **Cross-encoder input (settled).** S3 now reranks the top-100 of **dense
+  (S2)**, as the design document specifies; `run_all.py --ce-base bm25` is the
+  ablation the document also lists. Earlier numbers used the BM25 base and were
+  regenerated.
+- **Pool size (settled).** The design document estimated ~900 cluster decisions.
+  The real final pool is **718 candidates + 111 replacement rows = 829 main
+  judgments, plus 150 double-judged = 979 decisions**. The 10 pilot queries are
+  not in the final pool.
+- **Reserves (settled).** Two reserves were promoted to the evaluation set
+  (R03→E52, R07→E51) and `R10` was retired (near-duplicate of the active
+  `E39`). `R01` is kept: its counterpart `E38` was dropped, so it does not
+  overlap the evaluation set. Seven usable reserves remain.
+- **Query months.** The 50 evaluation queries cover **19** of the 24 months.
+  Five months have no evaluation query: **2023-02, 2023-06, 2023-11, 2024-03,
+  2024-10** (2023-02 lost E01/E02 in the replacement round). State the 19/24
+  coverage as a limitation.
+- **The 2-story bucket is exploratory.** Only E17, E23 and E30, and they are
+  outside the 47-query core; the "harmful for 2-story events" observation is
+  therefore exploratory, not a tested result.
 - **Coverage metrics on 47 queries.** α-nDCG and cluster recall run on the 47
   queries with ≥3 relevant stories, with a sensitivity check on all 50; nDCG
   uses all 50. E17, E23 and E30 have 2 stories, and five queries sit at exactly
@@ -560,8 +537,6 @@ here before the final submission.
   comes from the 150-row independent second pass (κ = 0.817).
 - **First double pass discarded** (κ = 1.000, not independent); see the
   reliability note above.
-- **Reserve quality.** After promotions the reserve set is 8, not 10; `R01`
-  duplicates the dropped E38 event and `R10` is a near-duplicate of E39.
 - **Story definition and metric alignment (circularity).** The evaluation defines
   a story by near-duplicate text groups (MinHash clusters plus the annotators'
   `same_as` merges), and the story cap removes the same kind of duplicates, so

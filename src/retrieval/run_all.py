@@ -3,7 +3,8 @@
 Systems:
     bm25          S1  keyword baseline (bm25s)
     dense         S2  bi-encoder cosine search (MiniLM, numpy)
-    crossencoder  S3  cross-encoder reranking of the BM25 top-k
+    crossencoder  S3  cross-encoder reranking of the dense top-k
+                      (--ce-base bm25 for the ablation the design doc lists)
     hybrid        S4  Reciprocal Rank Fusion of BM25 and dense
 
 Each query is retrieved only from the documents of its own month. The script
@@ -104,6 +105,9 @@ def main() -> None:
     parser.add_argument("--latency-repeats", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--ce-base", default="dense", choices=["dense", "bm25"],
+                        help="which base ranking the cross-encoder reranks "
+                             "(design document: dense, BM25 as ablation)")
     parser.add_argument("--ce-model", default=CE_MODEL)
     parser.add_argument("--ce-batch-size", type=int, default=32)
     parser.add_argument("--rrf-k", type=int, default=60)
@@ -133,9 +137,10 @@ def main() -> None:
     if not systems:
         raise SystemExit("no systems selected")
 
-    needs_bm25 = bool({"bm25", "crossencoder", "hybrid"} & set(systems))
-    needs_dense = bool({"dense", "hybrid"} & set(systems))
     needs_ce = "crossencoder" in systems
+    ce_base = args.ce_base
+    needs_bm25 = bool({"bm25", "hybrid"} & set(systems)) or (needs_ce and ce_base == "bm25")
+    needs_dense = bool({"dense", "hybrid"} & set(systems)) or (needs_ce and ce_base == "dense")
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     model = load_model(args.model, device=device) if needs_dense else None
@@ -204,7 +209,7 @@ def main() -> None:
                 outputs["dense"] = (base["dense"], base_ms["dense"])
 
             if "crossencoder" in systems:
-                candidates = base["bm25"]
+                candidates = base[ce_base]
                 cand_ids = candidates["doc_id"].astype(str).tolist()
                 cand_texts = [text_of.get(d, "") for d in cand_ids]
                 timings = []

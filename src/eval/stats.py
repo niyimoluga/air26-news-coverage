@@ -17,6 +17,10 @@ Comparisons produced by default:
 * rerankers, against the base system:  story_cap, combo, outlet_cap_m2;
 * the oracle and dedup ablations against the online story cap.
 
+Pooled rows (``pooled_story_cap_vs_none`` …) average each query's difference
+over the four systems first, so the unit of analysis is the query, not the
+query-system pair.
+
 Coverage metrics are also tested on the 47-query core subset.
 """
 
@@ -152,6 +156,22 @@ def main() -> None:
             result.update({"metric": metric, "comparison": name,
                            "subset": "core" if subset_ids is not None else "all"})
             family.append(result)
+        # pooled method comparisons: average each query's difference over the
+        # four systems, so the unit is the query, not the query-system pair
+        for method_a, method_b in (("story_cap", "none"), ("combo", "none"),
+                                   ("outlet_cap_m2", "none")):
+            usable = [s_ for s_ in systems
+                      if (s_, method_a) in pivot.columns and (s_, method_b) in pivot.columns]
+            if not usable:
+                continue
+            a_mean = pivot[[(s_, method_a) for s_ in usable]].mean(axis=1)
+            b_mean = pivot[[(s_, method_b) for s_ in usable]].mean(axis=1)
+            result = paired_test(a_mean.to_numpy(dtype=float), b_mean.to_numpy(dtype=float))
+            result.update({"metric": metric,
+                           "comparison": f"pooled_{method_a}_vs_{method_b}",
+                           "subset": "core" if subset_ids is not None else "all"})
+            family.append(result)
+
         if family:
             adjusted = holm([row["t_p"] if np.isfinite(row["t_p"]) else 1.0 for row in family])
             for row, p_adj in zip(family, adjusted):
