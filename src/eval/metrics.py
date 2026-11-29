@@ -205,6 +205,9 @@ def main() -> None:
     parser.add_argument("--docs-dir", default=None)
     parser.add_argument("--out", default="results/metrics/system_metrics.csv")
     parser.add_argument("--per-query-out", default="results/metrics/system_metrics_per_query.csv")
+    parser.add_argument("--core-min-stories", type=int, default=3,
+                        help="coverage metrics are reported on the queries with at "
+                             "least this many relevant stories ('core' subset)")
     parser.add_argument("--config", default=None)
     args = parser.parse_args()
 
@@ -226,6 +229,10 @@ def main() -> None:
     if not files:
         raise SystemExit(f"no runs matching {args.pattern} in {runs_dir}")
 
+    stories_per_query = qrels.groupby("query_id")["iteration"].nunique()
+    core_ids = set(stories_per_query[stories_per_query >= args.core_min_stories].index)
+    print(f"[subsets] all={len(query_ids)}  core(>={args.core_min_stories} stories)={len(core_ids)}")
+
     summary_rows, per_query_rows = [], []
     for path in files:
         run = load_run(path, query_ids=query_ids)
@@ -234,15 +241,18 @@ def main() -> None:
         )
         system = path.name.split("__")[0]
         method = path.stem.split("__")[1]
-        summary = {"system": system, "method": method, **summarize(per_query)}
-        summary_rows.append(summary)
-        frame = per_query.assign(system=system, method=method)
-        per_query_rows.append(frame)
-        print(
-            f"{system:14s} {method:14s} n={summary['n_queries']:2d}  "
-            f"nDCG={summary['nDCG@10']:.3f}  a-nDCG={summary['a-nDCG@10']:.3f}  "
-            f"StRecall={summary['StRecall@10']:.3f}  Judged={summary['Judged@10']:.3f}"
-        )
+        for subset, ids in (("all", None), ("core", core_ids)):
+            frame = per_query if ids is None else per_query[per_query["query_id"].isin(ids)]
+            summary = {"system": system, "method": method, "subset": subset,
+                       **summarize(frame)}
+            summary_rows.append(summary)
+            print(
+                f"{system:14s} {method:14s} {subset:4s} n={summary['n_queries']:2d}  "
+                f"nDCG={summary['nDCG@10']:.3f}  a-nDCG={summary['a-nDCG@10']:.3f}  "
+                f"StRecall={summary['StRecall@10']:.3f}  Judged={summary['Judged@10']:.3f}  "
+                f"Red={summary['Redundancy@10']:.3f}"
+            )
+        per_query_rows.append(per_query.assign(system=system, method=method))
 
     out = resolve(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

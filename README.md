@@ -35,7 +35,8 @@ submission).
 - [x] P7 qrels: 710 clusters → **581 stories**, **2,090 relevant docs**, 47/50 queries
 - [x] P9 preview: base systems evaluated; story cap raises StRecall 0.42 → 0.70 (nDCG 0.89 → 0.74)
 - [x] P8 rerankers: story cap, outlet cap (m=1/2/3), earliness (null), combo; oracle + dedup ablations
-- [ ] P9 statistics and analysis → packaging
+- [x] P9 statistics (paired tests, bootstrap CI, Holm, randomization), RQ3 splits, error analysis, figures, latency
+- [ ] packaging: README final, design-document update, slides
 
 ## Repository layout
 
@@ -295,30 +296,133 @@ Pre-registered before the grid was run (constants live in `src/rerank/tune.py`):
 parameters, so m is reported as an ablation grid with m = 2 as the pre-specified
 default. This is a deviation from the plan, which said to tune both.
 
-### Main results (50 evaluation queries, λ = 0)
+### Main results
 
-| System | Method | nDCG@10 | α-nDCG@10 | StRecall@10 | Judged@10 |
-|---|---|---|---|---|---|
-| BM25 | none | 0.888 | 0.576 | 0.416 | 0.994 |
-| BM25 | story cap | 0.740 | 0.712 | **0.700** | 0.913 |
-| BM25 | outlet cap (m=2) | 0.888 | 0.577 | 0.418 | 0.994 |
-| BM25 | combo | 0.735 | 0.708 | 0.692 | 0.908 |
-| Dense | none | 0.906 | 0.557 | 0.382 | 0.990 |
-| Dense | story cap | 0.737 | 0.682 | 0.637 | 0.923 |
-| Cross-encoder | none | 0.921 | 0.600 | 0.438 | 0.986 |
-| Cross-encoder | story cap | 0.763 | 0.730 | 0.707 | 0.920 |
-| Hybrid | none | 0.931 | 0.595 | 0.427 | 0.992 |
-| Hybrid | story cap | 0.781 | 0.735 | 0.692 | 0.941 |
+All four systems × seven methods. `nDCG@10` uses all 50 evaluation queries;
+the coverage metrics use the **core 47** queries with ≥3 relevant stories
+(E17, E23 and E30 have 2, so a coverage metric is not meaningful there).
+`Judged@10` uses all 50. The full CSV is `results/metrics/reranked_metrics.csv`.
 
-* The story cap roughly doubles story recall (0.38–0.44 → 0.64–0.71) and raises
-  α-nDCG, at a cost of 0.14–0.16 nDCG. Part of the nDCG cost is by construction:
-  every copy of a relevant story counts as a relevant document, so removing
-  copies removes "relevant" documents from the top 10. α-nDCG, the metric this
-  project argues for, improves.
-* The outlet cap alone changes almost nothing (StRecall ±0.003): ten outlets can
-  carry one identical text, so capping hosts does not remove story redundancy.
-  This is the direct evidence for the "many outlets, one story" claim.
+| System | Method | nDCG@10 (n=50) | a-nDCG@10 (n=47) | StRecall@10 (n=47) | Redundancy@10 (n=47) | Judged@10 (n=50) |
+|---|---|---|---|---|---|---|
+| bm25 | none | 0.888 | 0.559 | 0.389 | 0.623 | 0.994 |
+| bm25 | story_cap | 0.740 | 0.715 | 0.691 | 0.218 | 0.913 |
+| bm25 | outlet_cap_m1 | 0.894 | 0.563 | 0.392 | 0.623 | 0.994 |
+| bm25 | outlet_cap_m2 | 0.888 | 0.561 | 0.391 | 0.621 | 0.994 |
+| bm25 | outlet_cap_m3 | 0.888 | 0.559 | 0.389 | 0.623 | 0.994 |
+| bm25 | earliness | 0.888 | 0.559 | 0.389 | 0.623 | 0.994 |
+| bm25 | combo | 0.735 | 0.710 | 0.683 | 0.216 | 0.908 |
+| dense | none | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
+| dense | story_cap | 0.737 | 0.691 | 0.635 | 0.235 | 0.923 |
+| dense | outlet_cap_m1 | 0.906 | 0.545 | 0.364 | 0.649 | 0.990 |
+| dense | outlet_cap_m2 | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
+| dense | outlet_cap_m3 | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
+| dense | earliness | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
+| dense | combo | 0.736 | 0.688 | 0.630 | 0.235 | 0.921 |
+| crossencoder | none | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | story_cap | 0.763 | 0.742 | 0.699 | 0.218 | 0.920 |
+| crossencoder | outlet_cap_m1 | 0.933 | 0.607 | 0.437 | 0.630 | 0.992 |
+| crossencoder | outlet_cap_m2 | 0.923 | 0.597 | 0.428 | 0.630 | 0.988 |
+| crossencoder | outlet_cap_m3 | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | earliness | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | combo | 0.767 | 0.747 | 0.708 | 0.218 | 0.924 |
+| hybrid | none | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
+| hybrid | story_cap | 0.781 | 0.742 | 0.693 | 0.243 | 0.941 |
+| hybrid | outlet_cap_m1 | 0.932 | 0.578 | 0.397 | 0.632 | 0.990 |
+| hybrid | outlet_cap_m2 | 0.932 | 0.580 | 0.403 | 0.632 | 0.992 |
+| hybrid | outlet_cap_m3 | 0.930 | 0.578 | 0.401 | 0.632 | 0.992 |
+| hybrid | earliness | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
+| hybrid | combo | 0.782 | 0.744 | 0.695 | 0.243 | 0.942 |
+
+* The story cap roughly doubles story recall (0.36–0.42 → 0.64–0.70) and cuts
+  redundancy by two thirds (0.62–0.65 → 0.22–0.24), at a cost of 0.14–0.17
+  nDCG. Part of the nDCG cost is by construction: every copy of a relevant story
+  counts as a relevant document, so removing copies removes "relevant"
+  documents from the top 10. α-nDCG, the metric this project argues for, rises.
+* The outlet cap alone changes almost nothing at every m (StRecall ±0.005): ten
+  outlets can carry one identical text, so capping hosts does not remove story
+  redundancy. This is the direct evidence for the "many outlets, one story"
+  claim. m = 1 is occasionally a hair better than m = 2/3 on nDCG (bm25 0.894,
+  crossencoder 0.933) but never moves coverage.
 * The combo equals story cap + outlet cap at λ = 0.
+
+### Statistics
+
+Paired t-tests on per-query differences, bootstrap 95 % CIs (10,000 resamples),
+Holm correction per metric family, and a paired randomization test (10,000 sign
+flips). Full table: `results/metrics/stats_tests.csv`.
+
+| Comparison (mean over 4 systems) | Δ | 95 % CI | Holm p |
+|---|---|---|---|
+| story cap vs base, α-nDCG@10 (core) | +0.15 | +0.10 … +0.20 | < 0.001 |
+| story cap vs base, StRecall@10 (core) | +0.29 | +0.22 … +0.35 | < 0.001 |
+| story cap vs base, Redundancy@10 (core) | −0.40 | −0.47 … −0.34 | < 0.001 |
+| story cap vs base, nDCG@10 (all) | −0.16 | −0.21 … −0.11 | < 0.001 |
+| outlet cap m=2 vs base, any coverage metric | ≈ 0 | −0.00 … +0.01 | 1.0 |
+| dense / cross-encoder / hybrid vs BM25, any metric | small | crosses 0 | ≥ 0.43 |
+
+The retriever choice is **not** significant on these metrics with 50 queries;
+the reranking choice is. That is consistent with the project's framing: the
+coverage problem is not solved by picking a better retriever.
+
+### RQ3: when is the trade free?
+
+Effect of the story cap by event size (mean over systems; `n_stories` is the
+number of relevant stories after the `same_as` merge):
+
+| Relevant stories | nDCG base → cap | α-nDCG base → cap | StRecall base → cap |
+|---|---|---|---|
+| 2 (3 queries) | 0.927 → 0.466 | 0.775 → 0.599 | 0.750 → 0.750 |
+| 3–5 | 0.831 → 0.532 | 0.517 → 0.617 | 0.434 → 0.815 |
+| 6–10 | 0.929 → 0.856 | 0.589 → 0.748 | 0.409 → 0.668 |
+| > 10 | 0.957 → 0.858 | 0.583 → 0.783 | 0.317 → 0.557 |
+
+The trade is **harmful for 2-story events** (both nDCG and α-nDCG fall: there
+is no other story to fill the freed slots) and **favourable from 6 stories up**,
+where α-nDCG gains 0.16–0.20 for a 0.07–0.10 nDCG cost. This is the predicted
+interaction from the design document, and the per-query scatter
+(`results/figures/fig_tradeoff.png`) shows the same shape.
+
+By query style (mean over systems): entity queries start higher on nDCG
+(0.958 vs 0.865) and end slightly higher after the cap (0.788 vs 0.722);
+α-nDCG gains are similar (entity +0.14, descriptive +0.12). The cap does not
+favour one style.
+
+### Error analysis
+
+| Kind | System | Query | Stories | ΔnDCG | Δα-nDCG | ΔStRecall |
+|---|---|---|---|---|---|---|
+| success | hybrid | E51 | 11 | −0.073 | +0.555 | +0.636 |
+| success | bm25 | E42 | 10 | −0.078 | +0.546 | +0.700 |
+| success | dense | E46 | 13 | 0.000 | +0.533 | +0.538 |
+| failure | bm25 | E17 | 2 | −0.780 | −0.472 | −0.500 |
+| failure | dense | E18 | 3 | −0.780 | −0.182 | 0.000 |
+| failure | dense | E17 | 2 | −0.780 | −0.504 | −0.500 |
+
+Successes are broad events (10–13 stories) where the cap fills the list with
+other angles; failures are the narrow events (2–3 stories) where it empties the
+list. E17 (2 stories) is the clearest failure and would be excluded by a
+deployment that checks event breadth before capping.
+
+### Latency
+
+| Component | Device | Median |
+|---|---|---|
+| BM25 (S1) | GPU (L40S) | 0.93 ms |
+| Dense (S2) | GPU (L40S) | 14.45 ms |
+| Cross-encoder (S3) | GPU (L40S) | 126.8 ms |
+| Hybrid RRF (S4) | GPU (L40S) | 16.1 ms |
+| Story cap | CPU | 12.3 ms |
+| Outlet cap (m=2) | CPU | 0.65 ms |
+| Earliness | CPU | 12.8 ms |
+| Combo | CPU | 19.5 ms |
+| Cross-encoder | CPU | 1217 ms |
+
+Base systems are median-of-5 on the GPU (`results/runs/latency.csv`); the
+rerankers are timed here on the evaluation queries (200 query-system pairs); the
+CPU cross-encoder is a 10-query sample. The story cap costs ~12 ms/query on CPU
+(exact-Jaccard grouping of 50 candidates) and needs no GPU, so the fix is
+deployable next to any retriever.
 
 ### Earliness is a null result on this sample
 
@@ -458,6 +562,13 @@ here before the final submission.
   reliability note above.
 - **Reserve quality.** After promotions the reserve set is 8, not 10; `R01`
   duplicates the dropped E38 event and `R10` is a near-duplicate of E39.
+- **Story definition and metric alignment (circularity).** The evaluation defines
+  a story by near-duplicate text groups (MinHash clusters plus the annotators'
+  `same_as` merges), and the story cap removes the same kind of duplicates, so
+  the cap is aligned with the metric by design. The small oracle gap (0.04–0.06
+  StRecall) is partly that alignment, not only the quality of the online
+  detection. The human evidence that the groups really are single stories is the
+  cluster-precision check (30 sampled groups × 3 members) in the write-up.
 - **Only λ is tuned.** The plan said to tune λ and m on the pilot; m is fixed at
   m = 2 in advance (m = 1 and m = 3 as an ablation) because ten pilot queries
   cannot support two tuned parameters. The λ grid is flat, so the pre-registered

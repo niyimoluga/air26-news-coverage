@@ -15,6 +15,12 @@ results/metrics/*
 !results/metrics/system_metrics.csv
 !results/metrics/system_metrics_per_query.csv
 !results/metrics/lambda_selected.csv
+!results/metrics/analysis_errors.csv
+!results/metrics/analysis_tradeoff.csv
+!results/metrics/analysis_by_event_size.csv
+!results/metrics/analysis_by_style.csv
+!results/metrics/latency_summary.csv
+!results/metrics/stats_tests.csv
 !results/metrics/lambda_curve.csv
 !results/metrics/dedup_metrics_per_query.csv
 !results/metrics/dedup_metrics.csv
@@ -22,7 +28,8 @@ results/metrics/*
 !results/metrics/oracle_metrics.csv
 !results/metrics/reranked_metrics_per_query.csv
 !results/metrics/reranked_metrics.csv
-results/figures/
+results/figures/*
+!results/figures/*.png
 *.log
 
 # python

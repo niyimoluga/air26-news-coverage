@@ -6,7 +6,6 @@ Pipeline per system and query:
       text = title + first 800 chars, host, date = publish_date (fallback crawl)
 
     methods (main table, results/runs/):
-      none                       base ranking, copied for a uniform interface
       story_cap                  online near-duplicate cap, threshold 0.8
       outlet_cap_m1/m2/m3        at most m per host (m = 2 is the default)
       earliness                  z(score) + lam * earliness, lam from tune.py
@@ -33,7 +32,9 @@ from .outlet_cap import DEFAULT_M, apply_outlet_cap
 from .story_cap import DEFAULTS as STORY_DEFAULTS
 from .story_cap import apply_story_cap
 
-MAIN_METHODS = ("none", "story_cap", "outlet_cap_m1", "outlet_cap_m2",
+# "none" is not written here: the base run (``{system}__none.parquet``) is the
+# reference and must never be overwritten by a reranker pass.
+MAIN_METHODS = ("story_cap", "outlet_cap_m1", "outlet_cap_m2",
                 "outlet_cap_m3", "earliness", "combo")
 
 
@@ -80,8 +81,6 @@ def apply_method(
     *,
     lam: float,
 ) -> pd.DataFrame:
-    if method == "none":
-        return candidates.sort_values("score", ascending=False, kind="stable").reset_index(drop=True)
     if method == "story_cap":
         return apply_story_cap(candidates)
     if method.startswith("outlet_cap_m"):
@@ -96,9 +95,10 @@ def apply_method(
     raise ValueError(f"unknown method {method}")
 
 
-def _rank(frame: pd.DataFrame) -> pd.DataFrame:
+def _rank(frame: pd.DataFrame, id_col: str = "qid") -> pd.DataFrame:
+    """Per-query ranks 1..n, not a global counter over the concatenated frame."""
     frame = frame.reset_index(drop=True)
-    frame["rank"] = range(1, len(frame) + 1)
+    frame["rank"] = frame.groupby(id_col).cumcount() + 1
     return frame
 
 

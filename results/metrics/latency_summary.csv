@@ -1,0 +1,10 @@
+component,device,median_ms,repeats,source
+bm25,GPU (L40S),0.9312175679951906,5,run_all
+crossencoder,GPU (L40S),126.82877806946635,5,run_all
+dense,GPU (L40S),14.445903012529016,5,run_all
+hybrid,GPU (L40S),16.07699994929135,5,run_all
+story_cap,CPU,12.294172775000334,200,timed here
+outlet_cap_m2,CPU,0.6549814715981483,200,timed here
+earliness,CPU,12.814352056011558,200,timed here
+combo,CPU,19.512410974130034,200,timed here
+crossencoder,CPU,1217.2275348566473,10,sample of 10 queries
