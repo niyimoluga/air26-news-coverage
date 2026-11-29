@@ -336,11 +336,13 @@ meaningful there). Full CSV: `results/metrics/reranked_metrics.csv`.
   claim. m = 1 is occasionally a hair better than m = 2/3 on nDCG (bm25 0.894,
   crossencoder 0.933) but never moves coverage.
 * The combo equals story cap + outlet cap at λ = 0.
-* **EffectiveSources@10 shows no detectable change** under the story cap
-  (pooled Δ = −0.44, uncorrected CI −0.85 … −0.05, Holm p = 0.93). The point
-  estimate is negative but the family-corrected test does not support a claim.
-  Story diversity and source diversity are different things; the project
-  measures both.
+* **EffectiveSources@10: raw estimate −0.44, not significant after correction.**
+  The pooled Δ is −0.44 with an uncorrected 95 % CI of −0.85 … −0.05, but
+  Holm p = 0.93 across the metric family. The correction is conservative with
+  many comparisons, so we report **no detectable change after correction** while
+  noting that the raw direction is negative — this is not evidence of no
+  effect. Story diversity and source diversity are different things; the
+  project measures both.
 
 ### Statistics
 
