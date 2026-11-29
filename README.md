@@ -29,9 +29,10 @@ submission).
 - [x] P6 query allocation: 50 queries over 19 months, 25 entity / 25 descriptive (`queries/query_allocation.csv`)
 - [x] P6 50 evaluation queries + 10 reserve written and checked (`scripts/check_queries.py`)
 - [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 95 % BM25/S3, 100 % dense/hybrid
-- [x] P7 final pool: **718 candidates** (50 evaluation queries) + **150 double** (3 per query)
-- [ ] P7 annotation: **0/718 graded** — window 24.11–07.12, at least half by 01.12 (G3)
-- [ ] G4 collect + κ + story merge; P8 rerankers; P9 metrics; analysis and packaging
+- [x] P7 final pool: 718 candidates + 150 double; 8 weak queries replaced by **E51–E58**
+- [x] P7 annotation: **829 main + 150 double** graded; κ = **0.817** (quadratic 0.905)
+- [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
+- [ ] P8 rerankers (λ/m on pilot only) → P9 metrics → analysis → packaging
 
 ## Repository layout
 
@@ -252,32 +253,43 @@ systems is 35–67 %, so the four lists really differ.
 The 0.4 ms BM25 figure in the pilot table above is the 3-month pilot; the full
 24-month run is 0.86 ms (larger monthly pools).
 
-## Final annotation (P7)
+## Final annotation (P7) — done
 
 `scripts/08_pool_final.sh` pooled the top-10 clusters of all four systems for
-the 50 evaluation queries, deduplicated and capped at 15:
+the 50 evaluation queries, deduplicated and capped at 15: **718 candidates**,
+plus **150 double rows** (3 per query).
 
-| Sheet | Rows | Who fills it | Status |
-|---|---|---|---|
-| `queries/candidates_final.csv` | 718 | three annotators, one share of queries each | 0 graded |
-| `queries/final_double_candidates.csv` | 150 | a different person per query, independently | 0 graded |
+Eight queries with fewer than 3 relevant stories (E01, E02, E24, E27, E31,
+E36, E38, E44) were replaced by **E51–E58**: two promoted reserves and six new
+events picked from `seed_shortlist_deep.csv` with `scripts/add_replacements.py`.
+The 111 extra candidate rows were judged and merged with
+`scripts/merge_extra.py`. Dropped queries keep their judgments and are marked
+`status=dropped`.
 
-Columns to fill: `grade`, `same_as`, `annotator`, `notes`. Grades follow the
-pilot guide (2 = same event, 1 = related but different development,
-0 = different event). After annotation, `make_sheets --mode collect
---prefix final` writes the slim `final_judgments*.csv` files.
+| Item | Value |
+|---|---|
+| Main judgments | **829** (718 + 111 extra) |
+| Independent double-judged | **150** |
+| κ (double pass) | **0.817** (quadratic 0.905, agreement 90.7 %) |
+| Disagreements | 14: six 1-vs-0, five 2-vs-1, one 0-vs-2, two adjacent |
+| Queries with ≥3 relevant stories | **47/50** (plan ≥45); E17, E23, E30 have 2 |
+| Queries with exactly 3 (no spare) | E09, E12, E18, E19, E45 |
+| Main grader | `uju` (all 829 rows) |
+| Double grader | `olaniyi` (all 150 rows, no overlap) |
 
-**Do not confuse the two pairs of files.** `candidates_final.csv` and
-`final_double_candidates.csv` are the sheets people edit (they contain titles
-and snippets, so they are gitignored). `final_judgments.csv` and
-`final_judgments_double.csv` are the slim collect output (IDs and grades only,
-tracked in git). `make_sheets --mode init` writes a blank placeholder
-`final_judgments.csv`; it is overwritten by `collect` and should not be filled
-by hand.
+Files: `queries/candidates_final.csv` (gitignored graded sheet),
+`queries/final_judgments.csv` (tracked, 829 slim rows),
+`queries/final_judgments_double.csv` (tracked, 150 rows). The two
+`final_judgments*.csv` files are the `collect` output; do not hand-edit them.
 
-Annotation window: **24.11 – 07.12**, with at least half of the 718 rows done
-by **01.12 (G3)**. G4 on 07.12 collects the sheets, recomputes κ and runs the
-`story_id` merge before the qrels are built.
+### Reliability: the discarded first pass
+
+The first double-judging pass returned **κ = 1.000 with 150/150 identical
+grades**, which is not believable for a 3-level task. It was discarded and kept
+in `backups/final_double_candidates_NOT_INDEPENDENT.csv`; the 150 rows were then
+re-graded blind by a different person. The reported κ = 0.817 comes from that
+second pass. This is documented because it shows independence must be enforced,
+not assumed.
 
 ## Deviations and known limitations
 
@@ -309,18 +321,28 @@ here before the final submission.
   of `E39` (0.81). Replace or re-seed them before using the reserves.
 - **Query months.** The 50 evaluation queries cover **19** of the 24 months
   (not 22 as an earlier draft said). Five months have no evaluation query:
-  **2023-06, 2023-11, 2024-01, 2024-03, 2024-10**, and the 10 reserves do not
-  cover them either (they sit in 2023-03, 2023-05, 2023-09, 2023-12, 2024-02,
-  2024-12). Either add five queries for those months or state the 19/24
-  coverage as a limitation. Fix this **before** annotation starts: the pool is
-  rebuilt from the queries, so a change now costs only `FORCE=1
-  bash scripts/08_pool_final.sh` (nothing is graded yet).
+  **2023-06, 2023-11, 2024-01, 2024-03, 2024-10**; the remaining reserves do not
+  cover them either. State the 19/24 coverage as a limitation.
+- **Coverage metrics on 47 queries.** α-nDCG and cluster recall run on the 47
+  queries with ≥3 relevant stories, with a sensitivity check on all 50; nDCG
+  uses all 50. E17, E23 and E30 have 2 stories, and five queries sit at exactly
+  3 with no spare.
+- **Replacements were chosen from the judgments, never from system results**, so
+  the query set is not biased toward any system.
+- **Single main grader.** All 829 main rows were graded by one person; reliability
+  comes from the 150-row independent second pass (κ = 0.817).
+- **First double pass discarded** (κ = 1.000, not independent); see the
+  reliability note above.
+- **Reserve quality.** After promotions the reserve set is 8, not 10; `R01`
+  duplicates the dropped E38 event and `R10` is a near-duplicate of E39.
 
 ## Generative AI statement
 
-Fill this before submission: which tools were used (code scaffolding, debugging,
-documentation), what they contributed, and that the design document was written
-without AI support. All AI-assisted code must be reviewed by the team.
+AI assistance was used for code scaffolding and debugging, and to draft the
+pilot queries (P01–P10). The team wrote the wording of E51–E58, the annotation
+guide, the design-document edits and figure, and most analysis and helper
+scripts. The team edited, reviewed and ran everything, and a teammate approved
+E51–E58. The design document was written without AI support.
 
 ## Licence and citations
 

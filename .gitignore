@@ -8,7 +8,10 @@ data/processed/
 
 # results
 results/runs/
-results/metrics/
+results/metrics/*
+!results/metrics/pilot_kappa.csv
+!results/metrics/final_kappa.csv
+!results/metrics/stories_per_query.csv
 results/figures/
 *.log
 
@@ -36,3 +39,11 @@ queries/final_double_candidates.csv
 see/
 see*.py
 queries/seed_shortlist.csv
+
+# scratch
+queries/split2/
+queries/queries_extra.csv
+queries/new_seed_candidates.csv
+queries/seed_shortlist_deep.csv
+typescript
+backups/

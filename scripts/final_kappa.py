@@ -1,6 +1,7 @@
 import pandas as pd, os
 from sklearn.metrics import cohen_kappa_score
 
+
 m = pd.read_csv("queries/candidates_final.csv", dtype=str, keep_default_na=False)
 d = pd.read_csv("queries/final_double_candidates.csv", dtype=str, keep_default_na=False)
 
