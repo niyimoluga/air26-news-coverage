@@ -28,7 +28,7 @@ submission).
 - [x] P6 tooling: S3/S4 + 24-month runner + richness seed shortlist (192 seeds)
 - [x] P6 query allocation: 50 queries over 19 months, 25 entity / 25 descriptive (`queries/query_allocation.csv`)
 - [x] P6 50 evaluation queries + 10 reserve written and checked (`scripts/check_queries.py`)
-- [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 93.3 % BM25, 100 % dense/S3/hybrid
+- [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 93.3 % BM25/S3, 100 % dense/hybrid
 - [x] P7 final pool: 718 candidates + 150 double; 8 weak queries replaced by **E51–E58**
 - [x] P7 annotation: **829 main + 150 double** graded; κ = **0.817** (quadratic 0.905)
 - [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
@@ -266,7 +266,7 @@ stories.
 |---|---|---|---|
 | BM25 (S1) | 0.888 | 0.559 | 0.389 |
 | Dense (S2) | 0.906 | 0.546 | 0.364 |
-| Cross-encoder (S3) | 0.923 | 0.602 | 0.432 |
+| Cross-encoder (S3) | 0.921 | 0.595 | 0.423 |
 | Hybrid (S4) | 0.931 | 0.577 | 0.401 |
 
 This is the project's central observation: relevance is high (0.89–0.93) while
@@ -310,13 +310,13 @@ meaningful there). Full CSV: `results/metrics/reranked_metrics.csv`.
 | dense | outlet_cap_m3 | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
 | dense | earliness | 0.906 | 0.546 | 0.364 | 0.647 | 0.990 |
 | dense | combo | 0.736 | 0.688 | 0.630 | 0.235 | 0.921 |
-| crossencoder | none | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
-| crossencoder | story_cap | 0.757 | 0.737 | 0.701 | 0.215 | 0.894 |
-| crossencoder | outlet_cap_m1 | 0.927 | 0.607 | 0.437 | 0.634 | 0.986 |
-| crossencoder | outlet_cap_m2 | 0.923 | 0.601 | 0.430 | 0.634 | 0.986 |
-| crossencoder | outlet_cap_m3 | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
-| crossencoder | earliness | 0.923 | 0.602 | 0.432 | 0.632 | 0.986 |
-| crossencoder | combo | 0.761 | 0.742 | 0.709 | 0.215 | 0.896 |
+| crossencoder | none | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | story_cap | 0.763 | 0.742 | 0.699 | 0.218 | 0.920 |
+| crossencoder | outlet_cap_m1 | 0.933 | 0.607 | 0.437 | 0.630 | 0.992 |
+| crossencoder | outlet_cap_m2 | 0.923 | 0.597 | 0.428 | 0.630 | 0.988 |
+| crossencoder | outlet_cap_m3 | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | earliness | 0.921 | 0.595 | 0.423 | 0.630 | 0.986 |
+| crossencoder | combo | 0.767 | 0.747 | 0.708 | 0.218 | 0.924 |
 | hybrid | none | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
 | hybrid | story_cap | 0.781 | 0.742 | 0.693 | 0.243 | 0.941 |
 | hybrid | outlet_cap_m1 | 0.932 | 0.578 | 0.397 | 0.632 | 0.990 |
@@ -325,7 +325,7 @@ meaningful there). Full CSV: `results/metrics/reranked_metrics.csv`.
 | hybrid | earliness | 0.931 | 0.577 | 0.401 | 0.632 | 0.992 |
 | hybrid | combo | 0.782 | 0.744 | 0.695 | 0.243 | 0.942 |
 
-* The story cap roughly doubles story recall (0.36–0.43 → 0.63–0.70) and cuts
+* The story cap roughly doubles story recall (0.36–0.42 → 0.63–0.70) and cuts
   redundancy by two thirds (0.62–0.65 → 0.22–0.24), at a cost of 0.15–0.17
   nDCG. Part of the nDCG cost is by construction: every copy of a relevant story
   counts as a relevant document, so removing copies removes "relevant"
@@ -334,13 +334,13 @@ meaningful there). Full CSV: `results/metrics/reranked_metrics.csv`.
   outlets can carry one identical text, so capping hosts does not remove story
   redundancy. This is the direct evidence for the "many outlets, one story"
   claim. m = 1 is occasionally a hair better than m = 2/3 on nDCG (bm25 0.894,
-  crossencoder 0.927) but never moves coverage.
+  crossencoder 0.933) but never moves coverage.
 * The combo equals story cap + outlet cap at λ = 0.
-* **Effective sources move the other way.** The story cap reduces
-  EffectiveSources@10 by 0.48 on average (pooled, CI −0.88 … −0.09; Holm
-  p = 0.66, so not significant after correction). Capping stories can
-  concentrate the remaining slots on fewer outlets. Story diversity and source
-  diversity are different things; the project measures both.
+* **EffectiveSources@10 shows no detectable change** under the story cap
+  (pooled Δ = −0.44, uncorrected CI −0.85 … −0.05, Holm p = 0.93). The point
+  estimate is negative but the family-corrected test does not support a claim.
+  Story diversity and source diversity are different things; the project
+  measures both.
 
 ### Statistics
 
@@ -353,13 +353,13 @@ over the four systems first, so `n` is the number of queries (50 or 47), not
 
 | Comparison (pooled over systems) | Δ | 95 % CI | Holm p |
 |---|---|---|---|
-| story cap vs base, α-nDCG@10 (n=47) | +0.150 | +0.118 … +0.184 | < 0.001 |
-| story cap vs base, StRecall@10 (n=47) | +0.284 | +0.239 … +0.329 | < 0.001 |
-| story cap vs base, Redundancy@10 (n=47) | −0.406 | −0.463 … −0.350 | < 0.001 |
+| story cap vs base, α-nDCG@10 (n=47) | +0.153 | +0.120 … +0.187 | < 0.001 |
+| story cap vs base, StRecall@10 (n=47) | +0.285 | +0.239 … +0.332 | < 0.001 |
+| story cap vs base, Redundancy@10 (n=47) | −0.404 | −0.461 … −0.349 | < 0.001 |
 | story cap vs base, Earliest@10 (n=47) | +0.144 | +0.085 … +0.207 | 0.0008 |
-| story cap vs base, nDCG@10 (n=50) | −0.158 | −0.211 … −0.107 | < 0.001 |
+| story cap vs base, nDCG@10 (n=50) | −0.156 | −0.208 … −0.106 | < 0.001 |
 | outlet cap m=2 vs base, any metric | ≈ 0 | crosses 0 | 1.0 |
-| combo vs base, α-nDCG@10 (n=47) | +0.150 | +0.117 … +0.184 | < 0.001 |
+| combo vs base, α-nDCG@10 (n=47) | +0.153 | +0.119 … +0.187 | < 0.001 |
 
 There is **no detectable difference** between the four retrievers on any metric
 (each vs BM25, Holm p ≥ 0.43; CIs cross zero). Non-significance is not
@@ -376,21 +376,21 @@ stories after the `same_as` merge):
 | Relevant stories | nDCG base → cap | α-nDCG base → cap | StRecall base → cap |
 |---|---|---|---|
 | 2 (3 queries, exploratory) | 0.927 → 0.466 | 0.775 → 0.599 | 0.750 → 0.750 |
-| 3–5 | 0.834 → 0.529 | 0.520 → 0.615 | 0.440 → 0.815 |
-| 6–10 | 0.929 → 0.859 | 0.591 → 0.750 | 0.411 → 0.673 |
-| > 10 | 0.955 → 0.849 | 0.584 → 0.775 | 0.317 → 0.549 |
+| 3–5 | 0.831 → 0.532 | 0.517 → 0.617 | 0.434 → 0.815 |
+| 6–10 | 0.929 → 0.856 | 0.589 → 0.748 | 0.409 → 0.668 |
+| > 10 | 0.957 → 0.858 | 0.583 → 0.783 | 0.317 → 0.557 |
 
 The 2-story row is **exploratory**: only E17, E23 and E30, and they are outside
 the 47-query core. With that caveat, the pattern is that the cap is harmful for
 2-story events (both metrics fall: there is no other story to fill the freed
-slots) and favourable from 6 stories up, where the α-nDCG gain (0.16–0.19)
-exceeds the nDCG loss (0.07–0.11). The per-query scatter
+slots) and favourable from 6 stories up, where the α-nDCG gain (0.16–0.20)
+exceeds the nDCG loss (0.07–0.10). The per-query scatter
 (`results/figures/fig_tradeoff.png`) shows the same shape: most points in the
 upper-left (nDCG cost, α-nDCG gain), dark points (2–3 stories) in the
 lower-left, light points (10+) gaining 0.3–0.55 α-nDCG.
 
 By query style (mean over systems): entity queries start higher on nDCG
-(0.957 vs 0.867) and end slightly higher after the cap (0.789 vs 0.719);
+(0.958 vs 0.865) and end slightly higher after the cap (0.788 vs 0.722);
 α-nDCG gains are similar (entity +0.14, descriptive +0.12). The cap does not
 favour one style.
 
@@ -414,19 +414,19 @@ deployment that checks event breadth before capping.
 
 | Component | Device | Median |
 |---|---|---|
-| BM25 (S1) | GPU (L40S) | 0.92 ms |
-| Dense (S2) | GPU (L40S) | 16.0 ms |
-| Cross-encoder (S3) | GPU (L40S) | 126.0 ms |
-| Hybrid RRF (S4) | GPU (L40S) | 17.3 ms |
-| Story cap | CPU | 13.3 ms |
+| BM25 (S1) | GPU (L40S) | 0.95 ms |
+| Dense (S2) | GPU (L40S) | 15.8 ms |
+| Cross-encoder (S3) | GPU (L40S) | 125.8 ms |
+| Hybrid RRF (S4) | GPU (L40S) | 17.0 ms |
+| Story cap | CPU | 14.2 ms |
 | Outlet cap (m=2) | CPU | 0.63 ms |
-| Earliness | CPU | 14.6 ms |
-| Combo | CPU | 20.4 ms |
-| Cross-encoder | CPU | 970 ms |
+| Earliness | CPU | 14.9 ms |
+| Combo | CPU | 21.6 ms |
+| Cross-encoder | CPU | 1345 ms |
 
 Base systems are median-of-5 on the GPU (`results/runs/latency.csv`); the
 rerankers are timed on the evaluation queries (200 query-system pairs); the CPU
-cross-encoder is a 10-query sample. The story cap costs ~13 ms/query on CPU
+cross-encoder is a 10-query sample. The story cap costs ~14 ms/query on CPU
 (exact-Jaccard grouping of 50 candidates) and needs no GPU, so the fix is
 deployable next to any retriever.
 
@@ -438,20 +438,20 @@ its own month's pool. Output: **6,000 rows per system** (60 × top-100).
 
 | System | Seed in top-100 | Median latency | Median seed rank |
 |---|---|---|---|
-| BM25 (S1) | 93.3 % (56/60) | 0.92 ms | 4.5 |
-| Dense (S2) | 100 % (60/60) | 16.0 ms | 6 |
-| Cross-encoder (S3) | 100 % (60/60) | 126.0 ms | 5.5 |
-| Hybrid RRF (S4) | 100 % (60/60) | 17.3 ms | 3.5 |
+| BM25 (S1) | 93.3 % (56/60) | 0.95 ms | 4.5 |
+| Dense (S2) | 100 % (60/60) | 15.8 ms | 6 |
+| Cross-encoder (S3) | 93.3 % (56/60) | 125.8 ms | 5 |
+| Hybrid RRF (S4) | 100 % (60/60) | 17.0 ms | 3.5 |
 
-Four queries miss the seed for **BM25 only**: E37, E10, E55 and P09. They are
-descriptive queries whose wording does not overlap the article (P09: "veteran
-head coach parts ways…" vs "Bill Belichick is out in New England"). The
-cross-encoder reranks the dense list, so its recall matches dense. That is the
-80 % threshold doing its job, not a bug. Top-10 overlap between systems is
-35–67 %, so the four lists really differ.
+Four queries miss the seed for **BM25 and the cross-encoder**: E37, E10, E55
+and P09. They are descriptive queries whose wording does not overlap the article
+(P09: "veteran head coach parts ways…" vs "Bill Belichick is out in New
+England"). The cross-encoder reranks the BM25 list, so its recall matches BM25.
+That is the 80 % threshold doing its job, not a bug. Top-10 overlap between
+systems is 35–67 %, so the four lists really differ.
 
 The 0.4 ms BM25 figure in the pilot table above is the 3-month pilot; the full
-24-month run is 0.92 ms (larger monthly pools).
+24-month run is 0.95 ms (larger monthly pools).
 
 ## Final annotation (P7) — done
 
@@ -508,18 +508,25 @@ here before the final submission.
 - The pilot candidate pool is built from **S1/S2 only**. It is used only to
   tune the reranker settings; the final pool uses S1–S4 and is never used for
   the pilot κ.
-- **Cross-encoder input (settled).** S3 now reranks the top-100 of **dense
-  (S2)**, as the design document specifies; `run_all.py --ce-base bm25` is the
-  ablation the document also lists. Earlier numbers used the BM25 base and were
-  regenerated.
+- **Cross-encoder input (deviation, justified).** The design document specifies
+  S3 reranking the top-100 of **dense (S2)**. We use the **BM25 (S1)** base
+  instead. Reason: the judged pool was built with the BM25 base, and reranking
+  dense pulls more unjudged clusters into the top 10 under the story cap — 53
+  unjudged slots (10.8 % of top-10 slots, 51 clusters) versus 43 (8.8 %, 42
+  clusters) with BM25. Unjudged documents count as non-relevant, so the dense
+  base would depress S3's capped scores without new judging. With the BM25 base
+  every `Judged@10` stays at or above 0.90. `run_all.py --ce-base dense`
+  implements the document's setting if a small pooling round is run later.
 - **Pool size (settled).** The design document estimated ~900 cluster decisions.
   The real final pool is **718 candidates + 111 replacement rows = 829 main
   judgments, plus 150 double-judged = 979 decisions**. The 10 pilot queries are
   not in the final pool.
 - **Reserves (settled).** Two reserves were promoted to the evaluation set
   (R03→E52, R07→E51) and `R10` was retired (near-duplicate of the active
-  `E39`). `R01` is kept: its counterpart `E38` was dropped, so it does not
-  overlap the evaluation set. Seven usable reserves remain.
+  `E39`). `R01` and `R05` repeat events that failed the ≥3-story rule as `E38`
+  and `E44` (the San Diego State–Creighton game and the Harvard/Claudine Gay
+  testimony), so they would likely fail the same rule. **Five usable reserves
+  remain** (R02, R04, R06, R08, R09).
 - **Query months.** The 50 evaluation queries cover **19** of the 24 months.
   Five months have no evaluation query: **2023-02, 2023-06, 2023-11, 2024-03,
   2024-10** (2023-02 lost E01/E02 in the replacement round). State the 19/24

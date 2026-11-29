@@ -3,8 +3,9 @@
 Systems:
     bm25          S1  keyword baseline (bm25s)
     dense         S2  bi-encoder cosine search (MiniLM, numpy)
-    crossencoder  S3  cross-encoder reranking of the dense top-k
-                      (--ce-base bm25 for the ablation the design doc lists)
+    crossencoder  S3  cross-encoder reranking of the BM25 top-k
+                      (--ce-base dense implements the design document's S2
+                      setting; see the README deviation note)
     hybrid        S4  Reciprocal Rank Fusion of BM25 and dense
 
 Each query is retrieved only from the documents of its own month. The script
@@ -105,9 +106,9 @@ def main() -> None:
     parser.add_argument("--latency-repeats", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--ce-base", default="dense", choices=["dense", "bm25"],
-                        help="which base ranking the cross-encoder reranks "
-                             "(design document: dense, BM25 as ablation)")
+    parser.add_argument("--ce-base", default="bm25", choices=["dense", "bm25"],
+                        help="which base ranking the cross-encoder reranks; "
+                             "bm25 keeps the judged pool valid for S3")
     parser.add_argument("--ce-model", default=CE_MODEL)
     parser.add_argument("--ce-batch-size", type=int, default=32)
     parser.add_argument("--rrf-k", type=int, default=60)

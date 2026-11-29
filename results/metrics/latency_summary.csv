@@ -1,10 +1,10 @@
 component,device,median_ms,repeats,source
-bm25,GPU (L40S),0.9381531272083521,5,run_all
-crossencoder,GPU (L40S),126.03600253351033,5,run_all
-dense,GPU (L40S),16.120899934321642,5,run_all
-hybrid,GPU (L40S),17.334103118628263,5,run_all
-story_cap,CPU,13.2621587254107,200,timed here
-outlet_cap_m2,CPU,0.6339093670248985,200,timed here
-earliness,CPU,14.571761479601264,200,timed here
-combo,CPU,20.364871947094798,200,timed here
-crossencoder,CPU,969.6843679994345,10,sample of 10 queries
+bm25,GPU (L40S),0.948714092373848,5,run_all
+crossencoder,GPU (L40S),125.8349649142474,5,run_all
+dense,GPU (L40S),15.778742032125592,5,run_all
+hybrid,GPU (L40S),17.002571374177933,5,run_all
+story_cap,CPU,14.185929670929909,200,timed here
+outlet_cap_m2,CPU,0.627023633569479,200,timed here
+earliness,CPU,14.848802937194705,200,timed here
+combo,CPU,21.580445347353816,200,timed here
+crossencoder,CPU,1344.6592504624277,10,sample of 10 queries
