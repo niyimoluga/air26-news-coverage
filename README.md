@@ -32,7 +32,9 @@ submission).
 - [x] P7 final pool: 718 candidates + 150 double; 8 weak queries replaced by **E51–E58**
 - [x] P7 annotation: **829 main + 150 double** graded; κ = **0.817** (quadratic 0.905)
 - [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
-- [ ] P8 rerankers (λ/m on pilot only) → P9 metrics → analysis → packaging
+- [x] P7 qrels: 710 clusters → **581 stories**, **2,090 relevant docs**, 47/50 queries
+- [x] P9 preview: base systems evaluated; story cap raises StRecall 0.42 → 0.70 (nDCG 0.89 → 0.74)
+- [ ] P8 full rerankers (outlet cap, earliness, tuning on pilot) → P9 statistics → analysis → packaging
 
 ## Repository layout
 
@@ -232,6 +234,51 @@ per month; never merge clusters across months. The design document's
 "3-shard pilot (22,613 articles)" is a separate feasibility sample of three
 shards from one month; the 24-month run is the evaluation corpus.
 
+## Qrels (P7)
+
+`python -m src.eval.build_qrels` turns the judgments into the answer key:
+
+| Output | Rows | Content |
+|---|---|---|
+| `results/qrels/story_map.csv` | 710 | cluster → story id + original and resolved grade |
+| `results/qrels/qrels_doc.csv` | 2,090 | query_id, iteration (= story id), doc_id, relevance |
+| `results/qrels/qrels_doc_grade1.csv` | 2,681 | sensitivity: grade 1 also counts as relevant |
+
+Rules: `same_as` links are merged with union-find, the story id is the smallest
+cluster id in the group, a merged group takes the maximum grade (0 conflicts on
+the current data), and every document of a relevant story is relevant. 710
+judged clusters collapse to **581 stories** across the 50 queries; median 38
+relevant docs per query. Unjudged clusters are simply absent (non-relevant).
+
+**Column names matter:** ir_measures rejects the short `qid`/`rel` aliases and
+needs `query_id`, `doc_id`, `relevance` (+ `iteration`). `src/eval/metrics.py`
+renames the run files accordingly.
+
+## Base results (P9 preview)
+
+`python -m src.eval.metrics` on the four base systems (60 queries):
+
+| System | nDCG@10 | α-nDCG@10 | StRecall@10 |
+|---|---|---|---|
+| BM25 (S1) | 0.888 | 0.576 | 0.416 |
+| Dense (S2) | 0.906 | 0.557 | 0.382 |
+| Cross-encoder (S3) | 0.921 | 0.600 | 0.438 |
+| Hybrid (S4) | 0.931 | 0.595 | 0.427 |
+
+This is the project's central observation in one table: relevance is high
+(0.89–0.93) while story recall is low (0.38–0.44). A first story-cap preview on
+BM25 (top-50 candidates, exact-Jaccard grouping) moves the trade-off:
+
+| Metric | BM25 base | BM25 + story cap |
+|---|---|---|
+| nDCG@10 | 0.888 | 0.740 |
+| α-nDCG@10 | 0.576 | 0.712 |
+| StRecall@10 | 0.416 | 0.700 |
+| Distinct relevant stories in top-10 | 2.50 | 4.17 |
+
+Coverage more than doubles at a relevance cost of ~0.15 nDCG. The full grid
+(outlet cap, earliness, λ tuning on the pilot) is P8.
+
 ## Full run (P6): 60 queries, 24 months
 
 `scripts/07_retrieval_full.sh --strict` ran S1–S4 on the 10 pilot + 50
@@ -335,6 +382,15 @@ here before the final submission.
   reliability note above.
 - **Reserve quality.** After promotions the reserve set is 8, not 10; `R01`
   duplicates the dropped E38 event and `R10` is a near-duplicate of E39.
+- **LSH banding in P2 clustering (known limitation).** `MinHashLSH(threshold=0.8,
+  num_perm=128)` makes datasketch choose **b=9, r=13**, which has ~40 % false
+  negatives at similarity 0.8: some near-duplicates stayed in separate clusters.
+  The annotators' 139 `same_as` merges partly compensate, and the story-level
+  qrels use those merges, but the raw cluster counts are slightly inflated.
+  Re-clustering now would change every cluster id and invalidate the judgments,
+  so it is left as future work; the fix is to pass `b`/`r` explicitly (e.g.
+  b=32, r=4) or lower the threshold. The online story cap does **not** use LSH
+  for this reason (exact Jaccard on the small candidate list).
 
 ## Generative AI statement
 

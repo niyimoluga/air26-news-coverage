@@ -12,6 +12,8 @@ results/metrics/*
 !results/metrics/pilot_kappa.csv
 !results/metrics/final_kappa.csv
 !results/metrics/stories_per_query.csv
+!results/metrics/system_metrics.csv
+!results/metrics/system_metrics_per_query.csv
 results/figures/
 *.log
 
