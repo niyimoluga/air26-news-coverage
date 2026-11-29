@@ -14,6 +14,14 @@ results/metrics/*
 !results/metrics/stories_per_query.csv
 !results/metrics/system_metrics.csv
 !results/metrics/system_metrics_per_query.csv
+!results/metrics/lambda_selected.csv
+!results/metrics/lambda_curve.csv
+!results/metrics/dedup_metrics_per_query.csv
+!results/metrics/dedup_metrics.csv
+!results/metrics/oracle_metrics_per_query.csv
+!results/metrics/oracle_metrics.csv
+!results/metrics/reranked_metrics_per_query.csv
+!results/metrics/reranked_metrics.csv
 results/figures/
 *.log
 

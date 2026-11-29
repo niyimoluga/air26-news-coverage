@@ -34,7 +34,8 @@ submission).
 - [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
 - [x] P7 qrels: 710 clusters → **581 stories**, **2,090 relevant docs**, 47/50 queries
 - [x] P9 preview: base systems evaluated; story cap raises StRecall 0.42 → 0.70 (nDCG 0.89 → 0.74)
-- [ ] P8 full rerankers (outlet cap, earliness, tuning on pilot) → P9 statistics → analysis → packaging
+- [x] P8 rerankers: story cap, outlet cap (m=1/2/3), earliness (null), combo; oracle + dedup ablations
+- [ ] P9 statistics and analysis → packaging
 
 ## Repository layout
 
@@ -279,6 +280,81 @@ BM25 (top-50 candidates, exact-Jaccard grouping) moves the trade-off:
 Coverage more than doubles at a relevance cost of ~0.15 nDCG. The full grid
 (outlet cap, earliness, λ tuning on the pilot) is P8.
 
+## Rerankers (P8)
+
+Pre-registered before the grid was run (constants live in `src/rerank/tune.py`):
+
+| Constant | Value | Rationale |
+|---|---|---|
+| Story cap threshold | 0.8 | same value as the clustering threshold, fixed in advance |
+| Outlet cap default | m = 2 | allows a second angle from one outlet; m = 1 and m = 3 are the ablation |
+| λ grid | 0, 0.1, 0.25, 0.5, 1.0 | fixed grid; the full curve is saved |
+| λ selection | max mean `Earliest@10` over the four base systems, subject to `a-nDCG@10 >= lambda=0 - 0.05`; ties → smaller λ | earliness is meant to surface the original report, so it is not tuned for α-nDCG |
+
+**m is not tuned; only λ is.** Ten pilot queries cannot support two tuned
+parameters, so m is reported as an ablation grid with m = 2 as the pre-specified
+default. This is a deviation from the plan, which said to tune both.
+
+### Main results (50 evaluation queries, λ = 0)
+
+| System | Method | nDCG@10 | α-nDCG@10 | StRecall@10 | Judged@10 |
+|---|---|---|---|---|---|
+| BM25 | none | 0.888 | 0.576 | 0.416 | 0.994 |
+| BM25 | story cap | 0.740 | 0.712 | **0.700** | 0.913 |
+| BM25 | outlet cap (m=2) | 0.888 | 0.577 | 0.418 | 0.994 |
+| BM25 | combo | 0.735 | 0.708 | 0.692 | 0.908 |
+| Dense | none | 0.906 | 0.557 | 0.382 | 0.990 |
+| Dense | story cap | 0.737 | 0.682 | 0.637 | 0.923 |
+| Cross-encoder | none | 0.921 | 0.600 | 0.438 | 0.986 |
+| Cross-encoder | story cap | 0.763 | 0.730 | 0.707 | 0.920 |
+| Hybrid | none | 0.931 | 0.595 | 0.427 | 0.992 |
+| Hybrid | story cap | 0.781 | 0.735 | 0.692 | 0.941 |
+
+* The story cap roughly doubles story recall (0.38–0.44 → 0.64–0.71) and raises
+  α-nDCG, at a cost of 0.14–0.16 nDCG. Part of the nDCG cost is by construction:
+  every copy of a relevant story counts as a relevant document, so removing
+  copies removes "relevant" documents from the top 10. α-nDCG, the metric this
+  project argues for, improves.
+* The outlet cap alone changes almost nothing (StRecall ±0.003): ten outlets can
+  carry one identical text, so capping hosts does not remove story redundancy.
+  This is the direct evidence for the "many outlets, one story" claim.
+* The combo equals story cap + outlet cap at λ = 0.
+
+### Earliness is a null result on this sample
+
+Every λ in the grid gives identical numbers, and the pre-registered rule selects
+**λ = 0** (flat curve, tie → smaller λ). Cause: `publish_date` is day-granular
+and syndicated copies of a story are published the same day, so `age = 0` and
+`earliness = 1.0` for every candidate (measured: 0.0 % of candidates have
+earliness < 1). A day-granular earliness prior cannot act inside a
+one-crawl-batch pool. The metric `Earliest@10` still varies (0.675 on the pilot)
+because it compares stories, not copies. Future work: sub-day timestamps, or a
+cross-story earliness defined against the earliest candidate in the list.
+
+### Oracle gap
+
+| System | Online story cap StRecall | Oracle story cap StRecall | Gap |
+|---|---|---|---|
+| BM25 | 0.700 | 0.736 | 0.036 |
+| Dense | 0.637 | 0.698 | 0.061 |
+| Cross-encoder | 0.707 | 0.747 | 0.040 |
+| Hybrid | 0.692 | 0.742 | 0.050 |
+
+The online near-duplicate detection recovers most of the oracle's coverage; the
+residual gap is the cost of not knowing the true clusters. `dedup_earliest`
+(one document per cluster at index time) matches the oracle almost exactly.
+Both ablations are written to `results/runs_oracle/` and `results/runs_dedup/`
+and are never mixed into the main table.
+
+### Judged@10
+
+Base runs: 0.986–0.994. Story cap and combo: **0.908–0.941**, above the 90 %
+threshold, so no third pooling round is needed. The drop is expected: the cap
+promotes documents from ranks 11–50 into the top 10, and only the top-10
+clusters of each system were judged. Those unjudged documents count as
+non-relevant, which mildly penalises the rerankers; the true coverage gain is
+therefore if anything slightly larger than reported.
+
 ## Full run (P6): 60 queries, 24 months
 
 `scripts/07_retrieval_full.sh --strict` ran S1–S4 on the 10 pilot + 50
@@ -382,6 +458,10 @@ here before the final submission.
   reliability note above.
 - **Reserve quality.** After promotions the reserve set is 8, not 10; `R01`
   duplicates the dropped E38 event and `R10` is a near-duplicate of E39.
+- **Only λ is tuned.** The plan said to tune λ and m on the pilot; m is fixed at
+  m = 2 in advance (m = 1 and m = 3 as an ablation) because ten pilot queries
+  cannot support two tuned parameters. The λ grid is flat, so the pre-registered
+  rule selects λ = 0; earliness is reported as a null result.
 - **LSH banding in P2 clustering (known limitation).** `MinHashLSH(threshold=0.8,
   num_perm=128)` makes datasketch choose **b=9, r=13**, which has ~40 % false
   negatives at similarity 0.8: some near-duplicates stayed in separate clusters.
