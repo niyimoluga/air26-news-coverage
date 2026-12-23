@@ -94,6 +94,20 @@ bash scripts/00_setup.sh
 If the cache with the 24 shards is not present, P1 downloads missing shards from
 Hugging Face (`--download`). Override the cache location with `CACHE_DIR=...`.
 
+## Reproduce everything
+
+```bash
+bash scripts/run_all.sh
+```
+
+runs every computational stage in order — preprocessing, clustering, qrels,
+S1–S4 retrieval, rerankers, metrics, statistics, analysis — and reproduces the
+tables in this README exactly. Verified on a clean clone: all 28 system ×
+method rows match the committed table with a maximum absolute difference of
+**0.0**. Human steps (query authoring, annotation, the pool build) are not part
+of the script. Run a subset with `SKIP=data,qrels,retrieval,...`, or see the
+individual stages below.
+
 ## Run the pipeline
 
 ```bash
@@ -493,6 +507,28 @@ re-graded blind by a different person. The reported κ = 0.817 comes from that
 second pass. This is documented because it shows independence must be enforced,
 not assumed.
 
+## Figures
+
+The main result: the story cap roughly doubles story recall and cuts
+redundancy, while the outlet cap changes nothing.
+
+![Main results](results/figures/fig_main.png)
+
+The per-query trade-off: most points sit in the upper-left (nDCG cost, α-nDCG
+gain); the dark points are the narrow 2–3 story events where both fall.
+
+![Trade-off](results/figures/fig_tradeoff.png)
+
+| Figure | File | What it shows |
+|---|---|---|
+| Main results | `results/figures/fig_main.png` | nDCG, α-nDCG, StRecall per system × method |
+| Trade-off | `results/figures/fig_tradeoff.png` | ΔnDCG vs Δα-nDCG per query, coloured by event size |
+| Event size | `results/figures/fig_event_size.png` | coverage before/after the cap by number of relevant stories |
+| Query style | `results/figures/fig_style.png` | entity vs descriptive interaction |
+| Oracle gap | `results/figures/fig_oracle.png` | base vs online cap vs oracle cap StRecall |
+
+All figures are 300 dpi and regenerate with `python -m src.eval.analysis`.
+
 ## Deviations and known limitations
 
 Tracked in `projectIdeas/12_implementation_plan.md` §0 (reserve queries,
@@ -569,11 +605,12 @@ here before the final submission.
 
 ## Generative AI statement
 
-AI assistance was used for code scaffolding and debugging, and to draft the
-pilot queries (P01–P10). The team wrote the wording of E51–E58, the annotation
-guide, the design-document edits and figure, and most analysis and helper
-scripts. The team edited, reviewed and ran everything, and a teammate approved
-E51–E58. The design document was written without AI support.
+AI assistance was used for code scaffolding and debugging, for documentation
+edits (the README's reproduce and figures sections), and to draft the pilot
+queries (P01–P10). The team wrote the wording of E51–E58, the annotation guide,
+the design-document edits and figure, and most analysis and helper scripts. The
+team edited, reviewed and ran everything, and a teammate approved E51–E58. The
+design document was written without AI support.
 
 ## Licence and citations
 
