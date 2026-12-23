@@ -577,8 +577,14 @@ E51–E58. The design document was written without AI support.
 
 ## Licence and citations
 
-Code: to be decided with the group (e.g. MIT). Data: see the Infini-News terms;
-do not redistribute article text. Cite Infini-News (arXiv:2605.18337),
-Sentence-BERT/MiniLM (arXiv:1908.10084), e5 (arXiv:2212.03533), the MS MARCO
-cross-encoder (arXiv:1901.04085), bm25s (arXiv:2407.03618) and ir_measures
-(ECIR 2022, doi:10.1007/978-3-030-99739-7_38) in the final README.
+Code: MIT licence (see `LICENSE`), © 2026 Uju Nwokeji, Mehdi Hassan and
+Olaniyi Moluga. Data: article text is **not redistributed** (see the Infini-News
+terms); only the manifest and the download script ship with the repo. Models and
+libraries keep their own licences (MiniLM / Sentence-BERT, e5, the MS MARCO
+cross-encoder, bm25s, ir_measures, datasketch, PyTorch) — check each model card
+and package licence before reuse.
+
+Cite: Infini-News (arXiv:2605.18337), Sentence-BERT/MiniLM (arXiv:1908.10084),
+e5 (arXiv:2212.03533), the MS MARCO cross-encoder (arXiv:1901.04085), bm25s
+(arXiv:2407.03618) and ir_measures (ECIR 2022,
+doi:10.1007/978-3-030-99739-7_38).
