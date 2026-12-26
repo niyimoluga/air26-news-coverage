@@ -401,9 +401,11 @@ the 47-query core. With that caveat, the pattern is that the cap is harmful for
 2-story events (both metrics fall: there is no other story to fill the freed
 slots) and favourable from 6 stories up, where the α-nDCG gain (0.16–0.20)
 exceeds the nDCG loss (0.07–0.10). The per-query scatter
-(`results/figures/fig_tradeoff.png`) shows the same shape: most points in the
-upper-left (nDCG cost, α-nDCG gain), dark points (2–3 stories) in the
-lower-left, light points (10+) gaining 0.3–0.55 α-nDCG.
+(`results/figures/fig_tradeoff.png`) shows the same shape: **81 % of the 200
+query–system points are above zero on α-nDCG** (about three in five lose some
+nDCG, a third lose none), so only 46 % sit strictly in the upper-left quadrant.
+The two-story events sit in the lower-left (both metrics fall); the broad
+events mostly gain — median +0.16, up to +0.55 α-nDCG — for a small nDCG cost.
 
 By query style (mean over systems): entity queries start higher on nDCG
 (0.958 vs 0.865) and end slightly higher after the cap (0.788 vs 0.722);
@@ -422,8 +424,8 @@ favour one style.
 | failure | dense | E17 | 2 | −0.780 | −0.504 | −0.500 |
 
 Successes are broad events (10–13 stories) where the cap fills the list with
-other angles; failures are the narrow events (2–3 stories) where it empties the
-list. E17 (2 stories) is the clearest failure and would be excluded by a
+other angles; failures are the narrowest events (the two 2-story queries and
+one 3-story query) where it empties the list. E17 (2 stories) is the clearest failure and would be excluded by a
 deployment that checks event breadth before capping.
 
 ### Latency
@@ -514,8 +516,9 @@ redundancy, while the outlet cap changes nothing.
 
 ![Main results](results/figures/fig_main.png)
 
-The per-query trade-off: most points sit in the upper-left (nDCG cost, α-nDCG
-gain); the dark points are the narrow 2–3 story events where both fall.
+The per-query trade-off: 81 % of the points gain α-nDCG; about three in five
+lose some nDCG and a third lose none. The two-story events (darkest) fall on
+both axes.
 
 ![Trade-off](results/figures/fig_tradeoff.png)
 
