@@ -424,9 +424,10 @@ favour one style.
 | failure | dense | E17 | 2 | −0.780 | −0.504 | −0.500 |
 
 Successes are broad events (10–13 stories) where the cap fills the list with
-other angles; failures are the narrowest events (the two 2-story queries and
-one 3-story query) where it empties the list. E17 (2 stories) is the clearest failure and would be excluded by a
-deployment that checks event breadth before capping.
+other angles; the failures are the narrowest events — E17 (2 stories, under two
+systems) and E18 (3 stories) — where it empties the list. E17 is the clearest
+failure and would be excluded by a deployment that checks event breadth before
+capping.
 
 ### Latency
 
