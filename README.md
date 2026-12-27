@@ -30,38 +30,56 @@ maximum absolute difference of 0.0.
 | Evaluation | nDCG@10, α-nDCG@10, story recall, redundancy, effective sources, earliest, Judged@10, latency |
 | Statistics | paired t-tests, bootstrap CIs, Holm correction, randomization tests |
 
+## Key results
+
+| Question | Finding |
+|---|---|
+| **RQ1: does nDCG hide redundancy?** | Yes. The four base systems reach nDCG@10 of 0.89–0.93, but story recall@10 is only 0.36–0.42. |
+| **RQ2: does a cheap reranker help?** | The online story cap raises α-nDCG@10 by **+0.153** (95 % CI +0.120 … +0.187) and story recall by +0.285, and cuts redundancy by 0.404, at a cost of −0.156 nDCG (all Holm p < 0.001; pooled over four systems, n = 47 for coverage, 50 for nDCG). It needs no cluster labels and costs about 14 ms per query on CPU. |
+| **What does not help** | The outlet cap changes nothing (Holm p = 1.0), the retrievers show no detectable difference (Holm p ≥ 0.43), and the earliness prior is a null result (λ = 0). |
+| **RQ3: when is the trade favourable?** | From 6 relevant stories up, where the α-nDCG gain (+0.16 / +0.20) exceeds the nDCG loss (−0.07 / −0.10). At 3–5 stories the loss is larger than the gain, and the 2-story events (3 queries, exploratory) lose on both metrics. |
+| **Evidence base** | 170,781 articles in 124,409 story clusters; 50 evaluation queries (47 with ≥3 relevant stories); 829 main + 150 independently double-judged cluster decisions, κ = 0.817. |
+
+Everything reproduces with `bash scripts/run_all.sh`.
+
+## Contents
+
+[Status](#status) · [Key results](#key-results) · [Repository layout](#repository-layout) ·
+[Data](#data) · [Setup](#setup) · [Reproduce everything](#reproduce-everything) ·
+[Run the pipeline](#run-the-pipeline) · [Pilot evaluation](#pilot-evaluation) ·
+[Full run](#full-run-60-queries-24-months) · [Final annotation](#final-annotation) ·
+[Qrels](#qrels) · [Base systems](#base-systems) · [Rerankers](#rerankers) ·
+[Figures](#figures) · [Deviations and limitations](#deviations-and-known-limitations) ·
+[AI statement](#generative-ai-statement) · [Licence](#licence-and-citations)
+
 ## Repository layout
 
 ```
-config/default.yaml        paths, filters, clustering parameters
-data/manifest.csv          24-shard sample (one shard per month, 2023-01–2024-12)
-data/processed/            gitignored: docs_*, clusters_*, stats
-src/data/common.py         manifest, paths, normalisation, shingles
-src/data/preprocess.py     P1: filter shards into monthly docs parquet
-src/data/cluster.py        P2: exact + MinHash/LSH clustering per month
-src/queries/select_seeds.py P3 helper: ranked seed clusters for query authoring
-src/queries/build_candidates.py P5: top-10 clusters per system, union, cap 15
-src/queries/make_sheets.py P5: annotation sheets, collect judgments
-src/queries/validate_judgments.py P5: structural/grade checks
-src/queries/kappa.py       P5: Cohen's κ (unweighted + quadratic)
-src/retrieval/bm25.py      S1: BM25 index per month (bm25s)
-src/retrieval/dense.py     S2: MiniLM embeddings + cosine search
-src/retrieval/crossencoder.py S3: cross-encoder reranking of the BM25 top-k
-src/retrieval/hybrid.py    S4: Reciprocal Rank Fusion of BM25 + dense
-src/retrieval/run_all.py   month-scoped runs for S1-S4, latency, seed check
-scripts/00_setup.sh        check env, create folders
-scripts/01_preprocess.sh   run P1
-scripts/02_cluster.sh      run P2
-scripts/03_seeds.sh        build queries/seed_candidates.csv
-scripts/04_retrieval.sh    run P4 on the pilot queries
-scripts/05_pool.sh         P5 candidate pool + sheets
-scripts/05_kappa.sh        P5 validate + κ
-scripts/06_seeds_full.sh   P6 richness-ranked seed shortlist (24 months)
-scripts/07_retrieval_full.sh P6 S1-S4 on all active queries, 24 months
-scripts/08_pool_final.sh    P7 final pool (S1-S4) + final annotation sheets
-src/retrieval/embed_all.py  precompute MiniLM embeddings for all 24 months
-tests/test_common.py       smoke tests
-tests/test_retrieval.py    RRF fusion + seed richness tests
+config/default.yaml            paths, filters, clustering parameters
+data/manifest.csv              24-shard sample (one shard per month, 2023-01 to 2024-12)
+data/processed/                gitignored: docs_*, clusters_*, embeddings, stats
+queries/queries.csv            all queries (status: eval / pilot / reserve / dropped / retired)
+queries/final_judgments*.csv   grades (no article text)
+queries/query_allocation.csv   per-month query quota and author
+queries/README.md              query and judgment protocol
+src/data/                      common.py, preprocess.py, cluster.py
+src/queries/                   select_seeds, build_candidates, make_sheets, validate_judgments, kappa
+src/retrieval/                 bm25, dense, crossencoder, hybrid, run_all, embed_all
+src/rerank/                    story_cap, outlet_cap, earliness, apply, tune
+src/eval/                      build_qrels, metrics, stats, analysis, latency
+scripts/00-09_*.sh             stage scripts (setup, preprocess, cluster, seeds, retrieval,
+                               pool, kappa, seeds_full, retrieval_full, pool_final, kappa_final)
+scripts/run_all.sh             every computational stage, in order (SKIP=... to skip stages)
+scripts/*.py                   query and judging helpers: check_queries, add_replacements,
+                               merge_extra, reset_split, merge_double, pick_new_seeds,
+                               final_kappa, recount, count_stories
+tests/                         test_common, test_retrieval, test_no_leakage (15 tests)
+results/runs/                  gitignored: one parquet per system and method
+results/metrics/               all metric tables (CSV)
+results/qrels/, qrels_pilot/   story maps and doc-level qrels
+results/figures/               the five figures
+docs/design_document.pdf       the submitted design document
+LICENSE                        MIT
 ```
 
 ## Data
@@ -83,8 +101,9 @@ cd ~/air26-news-coverage
 bash scripts/00_setup.sh
 ```
 
-If the cache with the 24 shards is not present, P1 downloads missing shards from
-Hugging Face (`--download`). Override the cache location with `CACHE_DIR=...`.
+If the cache with the 24 shards is not present, the preprocessing script
+downloads missing shards from Hugging Face (`--download`). Override the cache
+location with `CACHE_DIR=...`.
 
 ## Reproduce everything
 
@@ -99,6 +118,25 @@ method rows match the committed table with a maximum absolute difference of
 **0.0**. Human steps (query authoring, annotation, the pool build) are not part
 of the script. Run a subset with `SKIP=data,qrels,retrieval,...`, or see the
 individual stages below.
+
+### Human steps (not in the script)
+
+The computational stages are automated; these were done by the team:
+
+1. **Write the queries** — 50 evaluation + 10 pilot from the richness-ranked
+   seed shortlist, two styles, checked with `scripts/check_queries.py`.
+2. **Build the annotation pool** — `scripts/08_pool_final.sh` pools the top-10
+   clusters of the four systems and writes the annotation sheets.
+3. **Annotate** — about 15 candidate clusters per query, grade 2 / 1 / 0.
+4. **Second pass** — a different person re-judges 3 clusters per query,
+   independently.
+5. **Replacement round** — eight queries with fewer than three relevant
+   stories were replaced by E51–E58 and the new candidates were judged
+   (`scripts/add_replacements.py`, `scripts/merge_extra.py`).
+6. **Collect** — `python -m src.queries.make_sheets --mode collect --prefix final`
+   turns the filled sheets into the slim judgment files.
+7. **Kappa** — `scripts/09_kappa_final.sh` validates the judgments and computes
+   κ.
 
 ## Run the pipeline
 
@@ -181,7 +219,14 @@ Median latency per query (L40S, 3 months, 100 candidates):
 The cross-encoder is ~10x slower than dense retrieval because it scores 100
 query-document pairs per query; the hybrid number includes both base runs plus fusion.
 
-## Pilot evaluation (P5)
+## Multi-month notes
+
+Each query is retrieved **only from its own month's pool**. Clustering is done
+per month; never merge clusters across months. The design document's
+"3-shard pilot (22,613 articles)" is a separate feasibility sample of three
+shards from one month; the 24-month run is the evaluation corpus.
+
+## Pilot evaluation
 
 Annotator 1 graded all 138 candidates; annotator 2 graded the 30-row double
 sheet without seeing the first set.
@@ -235,14 +280,68 @@ bash scripts/01_preprocess.sh --months 2023-01,2023-06,2024-01
 JOBS=3 bash scripts/02_cluster.sh --months 2023-01,2023-06,2024-01
 ```
 
-## Multi-month notes
+## Full run: 60 queries, 24 months
 
-Each query is retrieved **only from its own month's pool**. Clustering is done
-per month; never merge clusters across months. The design document's
-"3-shard pilot (22,613 articles)" is a separate feasibility sample of three
-shards from one month; the 24-month run is the evaluation corpus.
+`scripts/07_retrieval_full.sh --strict` ran S1–S4 on the 10 pilot + 50
+evaluation queries (60 active; the 10 reserves are not run), each query against
+its own month's pool. Output: **6,000 rows per system** (60 × top-100).
 
-## Qrels (P7)
+| System | Seed in top-100 | Median latency | Median seed rank |
+|---|---|---|---|
+| BM25 (S1) | 93.3 % (56/60) | 0.95 ms | 4.5 |
+| Dense (S2) | 100 % (60/60) | 15.8 ms | 6 |
+| Cross-encoder (S3) | 93.3 % (56/60) | 125.8 ms | 5 |
+| Hybrid RRF (S4) | 100 % (60/60) | 17.0 ms | 3.5 |
+
+Four queries miss the seed for **BM25 and the cross-encoder**: E37, E10, E55
+and P09. They are descriptive queries whose wording does not overlap the article
+(P09: "veteran head coach parts ways…" vs "Bill Belichick is out in New
+England"). The cross-encoder reranks the BM25 list, so its recall matches BM25.
+That is the 80 % threshold doing its job, not a bug. Top-10 overlap between
+systems is 35–67 %, so the four lists really differ.
+
+The 0.4 ms BM25 figure in the pilot table above is the 3-month pilot; the full
+24-month run is 0.95 ms (larger monthly pools).
+
+## Final annotation
+
+`scripts/08_pool_final.sh` pooled the top-10 clusters of all four systems for
+the 50 evaluation queries, deduplicated and capped at 15: **718 candidates**,
+plus **150 double rows** (3 per query).
+
+Eight queries with fewer than 3 relevant stories (E01, E02, E24, E27, E31,
+E36, E38, E44) were replaced by **E51–E58**: two promoted reserves and six new
+events picked from `seed_shortlist_deep.csv` with `scripts/add_replacements.py`.
+The 111 extra candidate rows were judged and merged with
+`scripts/merge_extra.py`. Dropped queries keep their judgments and are marked
+`status=dropped`.
+
+| Item | Value |
+|---|---|
+| Main judgments | **829** (718 + 111 extra) |
+| Independent double-judged | **150** |
+| κ (double pass) | **0.817** (quadratic 0.905, agreement 90.7 %) |
+| Disagreements | 14: six 1-vs-0, five 2-vs-1, one 0-vs-2, two adjacent |
+| Queries with ≥3 relevant stories | **47/50** (plan ≥45); E17, E23, E30 have 2 |
+| Queries with exactly 3 (no spare) | E09, E12, E18, E19, E45 |
+| Main grader | `uju` (all 829 rows) |
+| Double grader | `olaniyi` (all 150 rows, no overlap) |
+
+Files: `queries/candidates_final.csv` (gitignored graded sheet),
+`queries/final_judgments.csv` (tracked, 829 slim rows),
+`queries/final_judgments_double.csv` (tracked, 150 rows). The two
+`final_judgments*.csv` files are the `collect` output; do not hand-edit them.
+
+### Reliability: the discarded first pass
+
+The first double-judging pass returned **κ = 1.000 with 150/150 identical
+grades**, which is not believable for a 3-level task. It was discarded and kept
+in `backups/final_double_candidates_NOT_INDEPENDENT.csv`; the 150 rows were then
+re-graded blind by a different person. The reported κ = 0.817 comes from that
+second pass. This is documented because it shows independence must be enforced,
+not assumed.
+
+## Qrels
 
 `python -m src.eval.build_qrels` turns the judgments into the answer key:
 
@@ -278,7 +377,7 @@ stories.
 This is the project's central observation: relevance is high (0.89–0.93) while
 story recall is low (0.36–0.43). The rerankers and the full grid are in P8.
 
-## Rerankers (P8)
+## Rerankers
 
 Pre-registered before the grid was run (constants live in `src/rerank/tune.py`):
 
@@ -441,67 +540,6 @@ cross-encoder is a 10-query sample. The story cap costs ~14 ms/query on CPU
 (exact-Jaccard grouping of 50 candidates) and needs no GPU, so the fix is
 deployable next to any retriever.
 
-## Full run (P6): 60 queries, 24 months
-
-`scripts/07_retrieval_full.sh --strict` ran S1–S4 on the 10 pilot + 50
-evaluation queries (60 active; the 10 reserves are not run), each query against
-its own month's pool. Output: **6,000 rows per system** (60 × top-100).
-
-| System | Seed in top-100 | Median latency | Median seed rank |
-|---|---|---|---|
-| BM25 (S1) | 93.3 % (56/60) | 0.95 ms | 4.5 |
-| Dense (S2) | 100 % (60/60) | 15.8 ms | 6 |
-| Cross-encoder (S3) | 93.3 % (56/60) | 125.8 ms | 5 |
-| Hybrid RRF (S4) | 100 % (60/60) | 17.0 ms | 3.5 |
-
-Four queries miss the seed for **BM25 and the cross-encoder**: E37, E10, E55
-and P09. They are descriptive queries whose wording does not overlap the article
-(P09: "veteran head coach parts ways…" vs "Bill Belichick is out in New
-England"). The cross-encoder reranks the BM25 list, so its recall matches BM25.
-That is the 80 % threshold doing its job, not a bug. Top-10 overlap between
-systems is 35–67 %, so the four lists really differ.
-
-The 0.4 ms BM25 figure in the pilot table above is the 3-month pilot; the full
-24-month run is 0.95 ms (larger monthly pools).
-
-## Final annotation (P7) — done
-
-`scripts/08_pool_final.sh` pooled the top-10 clusters of all four systems for
-the 50 evaluation queries, deduplicated and capped at 15: **718 candidates**,
-plus **150 double rows** (3 per query).
-
-Eight queries with fewer than 3 relevant stories (E01, E02, E24, E27, E31,
-E36, E38, E44) were replaced by **E51–E58**: two promoted reserves and six new
-events picked from `seed_shortlist_deep.csv` with `scripts/add_replacements.py`.
-The 111 extra candidate rows were judged and merged with
-`scripts/merge_extra.py`. Dropped queries keep their judgments and are marked
-`status=dropped`.
-
-| Item | Value |
-|---|---|
-| Main judgments | **829** (718 + 111 extra) |
-| Independent double-judged | **150** |
-| κ (double pass) | **0.817** (quadratic 0.905, agreement 90.7 %) |
-| Disagreements | 14: six 1-vs-0, five 2-vs-1, one 0-vs-2, two adjacent |
-| Queries with ≥3 relevant stories | **47/50** (plan ≥45); E17, E23, E30 have 2 |
-| Queries with exactly 3 (no spare) | E09, E12, E18, E19, E45 |
-| Main grader | `uju` (all 829 rows) |
-| Double grader | `olaniyi` (all 150 rows, no overlap) |
-
-Files: `queries/candidates_final.csv` (gitignored graded sheet),
-`queries/final_judgments.csv` (tracked, 829 slim rows),
-`queries/final_judgments_double.csv` (tracked, 150 rows). The two
-`final_judgments*.csv` files are the `collect` output; do not hand-edit them.
-
-### Reliability: the discarded first pass
-
-The first double-judging pass returned **κ = 1.000 with 150/150 identical
-grades**, which is not believable for a 3-level task. It was discarded and kept
-in `backups/final_double_candidates_NOT_INDEPENDENT.csv`; the 150 rows were then
-re-graded blind by a different person. The reported κ = 0.817 comes from that
-second pass. This is documented because it shows independence must be enforced,
-not assumed.
-
 ## Figures
 
 The main result: the story cap roughly doubles story recall and cuts
@@ -601,12 +639,16 @@ collection and the evaluation, in rough order of importance.
 
 ## Generative AI statement
 
-AI assistance was used for code scaffolding and debugging, for documentation
-edits (the README's reproduce and figures sections), and to draft the pilot
-queries (P01–P10). The team wrote the wording of E51–E58, the annotation guide,
-the design-document edits and figure, and most analysis and helper scripts. The
-team edited, reviewed and ran everything, and a teammate approved E51–E58. The
-design document was written without AI support.
+AI assistance was used extensively for code and documentation: the pipeline
+modules (`src/data`, `src/retrieval`, `src/rerank`, `src/eval`), the shell
+scripts and the tests were written with AI support, and parts of this README
+were drafted with it. AI also drafted the pilot queries (P01–P10).
+
+The team specified the design and the evaluation protocol, wrote the query and
+judgment helper scripts (`scripts/*.py`), the annotation guide, the design
+document and its figure, and the wording of E51–E58; made all annotations;
+ran and verified every result; and reviewed the code. The design document was
+written without AI support.
 
 ## Licence and citations
 
