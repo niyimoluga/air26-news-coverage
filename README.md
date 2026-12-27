@@ -639,16 +639,17 @@ collection and the evaluation, in rough order of importance.
 
 ## Generative AI statement
 
-AI assistance was used extensively for code and documentation: the pipeline
-modules (`src/data`, `src/retrieval`, `src/rerank`, `src/eval`), the shell
-scripts and the tests were written with AI support, and parts of this README
-were drafted with it. AI also drafted the pilot queries (P01–P10).
+We used AI assistants during this project. The AI drafted the pilot queries
+(P01–P10) and the wording of E51–E58, which a teammate reviewed and approved;
+wrote the annotation guide; drafted revisions of the design document after peer
+review and its architecture figure; and co-wrote the helper and analysis scripts
+(query checks, κ and story-count scripts, sheet merge and reset scripts, seed
+selection, the qrels builder, and the retrieval, reranker, metrics and
+statistics code).
 
-The team specified the design and the evaluation protocol, wrote the query and
-judgment helper scripts (`scripts/*.py`), the annotation guide, the design
-document and its figure, and the wording of E51–E58; made all annotations;
-ran and verified every result; and reviewed the code. The design document was
-written without AI support.
+The team wrote the first draft of the design document, made all relevance
+judgments without AI assistance, and reviewed, edited and ran all AI-assisted
+text and code.
 
 ## Licence and citations
 
