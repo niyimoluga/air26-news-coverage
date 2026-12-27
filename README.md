@@ -10,8 +10,7 @@ bi-encoder, cross-encoder and hybrid retrieval on classic relevance **and**
 coverage metrics. It then tests cheap rerankers (story cap, outlet cap,
 earliness prior) that trade a little relevance for better coverage.
 
-The submitted design document is in `docs/design_document.pdf` (add it before
-submission).
+The submitted design document is in `docs/design_document.pdf`.
 
 ## Status
 
@@ -535,14 +534,13 @@ All figures are 300 dpi and regenerate with `python -m src.eval.analysis`.
 
 ## Deviations and known limitations
 
-Tracked in `projectIdeas/12_implementation_plan.md` §0 (reserve queries,
-S1/S2-only pilot pool, 1,080 judgment decisions, midterm timing). Copy that list
-here before the final submission.
+Known deviations from the submitted design document and limitations of the
+collection and the evaluation, in rough order of importance.
 
 - Some wire stories fragment into several single-article clusters (e.g. the
   Hunter Biden plea and the Fed explainer in the pilot). The annotation
-  `same_as` field records these; resolving them into one canonical `story_id`
-  is deferred to **G4 (07.12)**, before the evaluation qrels are built.
+  `same_as` field records these, and `src/eval/build_qrels.py` resolves them
+  into one canonical `story_id` before the qrels are built.
 - The seed blocklist was extended after "Today in History" columns and
   "Playoffs and Super Bowl Odds" pages survived the first filter and scored
   high on richness (they share boilerplate titles, not an event). Re-run
@@ -571,8 +569,8 @@ here before the final submission.
   remain** (R02, R04, R06, R08, R09).
 - **Query months.** The 50 evaluation queries cover **19** of the 24 months.
   Five months have no evaluation query: **2023-02, 2023-06, 2023-11, 2024-03,
-  2024-10** (2023-02 lost E01/E02 in the replacement round). State the 19/24
-  coverage as a limitation.
+  2024-10** (2023-02 lost E01/E02 in the replacement round); this is a
+  coverage limitation.
 - **The 2-story bucket is exploratory.** Only E17, E23 and E30, and they are
   outside the 47-query core; the "harmful for 2-story events" observation is
   therefore exploratory, not a tested result.
@@ -598,8 +596,9 @@ here before the final submission.
   cannot support two tuned parameters. The λ grid is flat, so the pre-registered
   rule selects λ = 0; earliness is reported as a null result.
 - **LSH banding in P2 clustering (known limitation).** `MinHashLSH(threshold=0.8,
-  num_perm=128)` makes datasketch choose **b=9, r=13**, which has ~40 % false
-  negatives at similarity 0.8: some near-duplicates stayed in separate clusters.
+  num_perm=128)` makes datasketch choose **b=9, r=13**, which finds only
+  **~40 %** of pairs at similarity 0.8 (about 60 % missed; ~93 % found at 0.9):
+  some near-duplicates stayed in separate clusters.
   The annotators' 139 `same_as` merges partly compensate, and the story-level
   qrels use those merges, but the raw cluster counts are slightly inflated.
   Re-clustering now would change every cluster id and invalidate the judgments,
