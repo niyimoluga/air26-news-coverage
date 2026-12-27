@@ -14,28 +14,21 @@ The submitted design document is in `docs/design_document.pdf`.
 
 ## Status
 
-- [x] Design document submitted (3 A4 pages)
-- [x] Environment + GitHub repo
-- [x] P1 preprocessing: **170,781 docs** in 24 monthly files
-- [x] P2 story clustering: 124,409 clusters (7,939 cross-host)
-- [x] P3 pilot queries (10) + seed helper
-- [x] P4 BM25 + dense on the 3 smoke-test months (BM25 ~0.4 ms, dense ~12 ms)
-- [x] P5 candidate pool + annotation sheets (**138 candidates**, 30 double)
-- [x] P5 pilot judgments + κ: **κ = 0.935** (quadratic 0.977), 96.7 % agreement, 29/30 pairs
-- [x] P5 pilot pass: **9/10 events** have ≥3 relevant stories (plan needs ≥8/10); P01 is the only failure
-- [x] P6 S1-S4 on the 10 pilot queries: seed hit 9/10 BM25 & cross-encoder, 10/10 dense & hybrid
-- [x] P6 tooling: S3/S4 + 24-month runner + richness seed shortlist (192 seeds)
-- [x] P6 query allocation: 50 queries over 19 months, 25 entity / 25 descriptive (`queries/query_allocation.csv`)
-- [x] P6 50 evaluation queries + 10 reserve written and checked (`scripts/check_queries.py`)
-- [x] P6 S1–S4 on all 60 active queries: 6,000 rows/system, seed hit 93.3 % BM25/S3, 100 % dense/hybrid
-- [x] P7 final pool: 718 candidates + 150 double; 8 weak queries replaced by **E51–E58**
-- [x] P7 annotation: **829 main + 150 double** graded; κ = **0.817** (quadratic 0.905)
-- [x] P7 coverage: **47/50** queries with ≥3 relevant stories (E17, E23, E30 have 2)
-- [x] P7 qrels: 710 clusters → **581 stories**, **2,090 relevant docs**, 47/50 queries
-- [x] P9 preview: base systems evaluated; story cap raises StRecall 0.42 → 0.70 (nDCG 0.89 → 0.74)
-- [x] P8 rerankers: story cap, outlet cap (m=1/2/3), earliness (null), combo; oracle + dedup ablations
-- [x] P9 statistics (paired tests, bootstrap CI, Holm, randomization), RQ3 splits, error analysis, figures, latency
-- [ ] packaging: README final, design-document update, slides
+Completed. The pipeline runs end to end from a clean clone with
+`bash scripts/run_all.sh`, and all 28 system × method rows reproduce with a
+maximum absolute difference of 0.0.
+
+| Stage | Result |
+|---|---|
+| Corpus | 170,781 English articles, 24 monthly pools |
+| Story clusters | 124,409 (7,939 cross-host) |
+| Queries | 50 evaluation + 10 pilot; 10 reserves (2 promoted, 1 retired) |
+| Judgments | 829 main + 150 double; κ = 0.817 (quadratic 0.905) |
+| Qrels | 581 stories, 2,090 relevant documents, 47/50 queries with ≥3 stories |
+| Retrieval | 4 systems × 60 queries, 6,000 rows each; seed hit 93.3 % BM25/S3, 100 % dense/hybrid |
+| Rerankers | story cap, outlet cap (m = 1/2/3), earliness, combo; oracle and dedup ablations |
+| Evaluation | nDCG@10, α-nDCG@10, story recall, redundancy, effective sources, earliest, Judged@10, latency |
+| Statistics | paired t-tests, bootstrap CIs, Holm correction, randomization tests |
 
 ## Repository layout
 
