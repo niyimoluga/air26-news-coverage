@@ -641,8 +641,9 @@ collection and the evaluation, in rough order of importance.
 
 We used AI assistants during this project. The AI drafted the pilot queries
 (P01–P10) and the wording of E51–E58, which a teammate reviewed and approved;
-wrote the annotation guide; drafted revisions of the design document after peer
-review and its architecture figure; and co-wrote the helper and analysis scripts
+wrote the annotation guide; reviewed drafts of the design document and provided
+written feedback — the team wrote all design-document text and drew the
+architecture figure; and co-wrote the helper and analysis scripts
 (query checks, κ and story-count scripts, sheet merge and reset scripts, seed
 selection, the qrels builder, and the retrieval, reranker, metrics and
 statistics code).
