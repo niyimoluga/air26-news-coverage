@@ -82,6 +82,18 @@ docs/design_document.pdf       the submitted design document
 LICENSE                        MIT
 ```
 
+Where each stage of the experimental setup lives:
+
+| Activity | Location |
+|---|---|
+| Data loading | `src/data/common.py` (manifest, shard download), `data/manifest.csv` |
+| Preprocessing | `src/data/preprocess.py` (filters), `src/data/cluster.py` (story clusters) |
+| Training | **none** — all four systems use pretrained models and the rerankers are training-free; fine-tuning was a stretch goal and was not implemented |
+| Evaluation | `src/eval/build_qrels.py`, `metrics.py`, `stats.py`, `latency.py` |
+| Plot generation | `src/eval/analysis.py` → `results/figures/` |
+| Query authoring and judgments | `src/queries/`, `queries/` |
+| Rerankers | `src/rerank/` |
+
 ## Data
 
 - Source: [ruggsea/infini-news-corpus](https://huggingface.co/datasets/ruggsea/infini-news-corpus)
@@ -90,7 +102,9 @@ LICENSE                        MIT
 - Raw rows 565,515 → **170,781 English articles** after the filters
   (language `eng`, 300–20,000 chars, HTTP 200).
 - **Article text is not redistributed.** The repo ships only the manifest and
-  the download script. The derived metadata is used under the dataset terms.
+  the download code (`src/data/common.py`, used by
+  `scripts/01_preprocess.sh --download`). The derived metadata is used under the
+  dataset terms.
 
 ## Setup
 
@@ -100,6 +114,10 @@ conda activate air26          # torch 2.6+cu124, sentence-transformers, bm25s, d
 cd ~/air26-news-coverage
 bash scripts/00_setup.sh
 ```
+
+Dependencies are pinned in **`requirements.txt`**. Install PyTorch from the
+CUDA index first (the command is at the top of that file), then
+`pip install -r requirements.txt`.
 
 If the cache with the 24 shards is not present, the preprocessing script
 downloads missing shards from Hugging Face (`--download`). Override the cache
@@ -656,7 +674,7 @@ text and code.
 
 Code: MIT licence (see `LICENSE`), © 2026 Uju Nwokeji, Mehdi Hassan and
 Olaniyi Moluga. Data: article text is **not redistributed** (see the Infini-News
-terms); only the manifest and the download script ship with the repo. Models and
+terms); only the manifest and the download code ship with the repo. Models and
 libraries keep their own licences (MiniLM / Sentence-BERT, e5, the MS MARCO
 cross-encoder, bm25s, ir_measures, datasketch, PyTorch) — check each model card
 and package licence before reuse.
