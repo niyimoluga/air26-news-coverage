@@ -583,77 +583,98 @@ All figures are 300 dpi and regenerate with `python -m src.eval.analysis`.
 
 ## Deviations and known limitations
 
-Known deviations from the submitted design document and limitations of the
-collection and the evaluation, in rough order of importance.
+### Deviations from the design document
 
-- Some wire stories fragment into several single-article clusters (e.g. the
-  Hunter Biden plea and the Fed explainer in the pilot). The annotation
-  `same_as` field records these, and `src/eval/build_qrels.py` resolves them
-  into one canonical `story_id` before the qrels are built.
-- The seed blocklist was extended after "Today in History" columns and
-  "Playoffs and Super Bowl Odds" pages survived the first filter and scored
-  high on richness (they share boilerplate titles, not an event). Re-run
-  `scripts/03_seeds.sh`/`06_seeds_full.sh` after changing the blocklist.
-- The pilot candidate pool is built from **S1/S2 only**. It is used only to
-  tune the reranker settings; the final pool uses S1–S4 and is never used for
-  the pilot κ.
-- **Cross-encoder input (deviation, justified).** The design document specifies
-  S3 reranking the top-100 of **dense (S2)**. We use the **BM25 (S1)** base
-  instead. Reason: the judged pool was built with the BM25 base, and reranking
-  dense pulls more unjudged clusters into the top 10 under the story cap — 53
-  unjudged slots (10.8 % of top-10 slots, 51 clusters) versus 43 (8.8 %, 42
-  clusters) with BM25. Unjudged documents count as non-relevant, so the dense
-  base would depress S3's capped scores without new judging. With the BM25 base
-  every `Judged@10` stays at or above 0.90. `run_all.py --ce-base dense`
-  implements the document's setting if a small pooling round is run later.
-- **Pool size (settled).** The design document estimated ~900 cluster decisions.
-  The real final pool is **718 candidates + 111 replacement rows = 829 main
-  judgments, plus 150 double-judged = 979 decisions**. The 10 pilot queries are
-  not in the final pool.
-- **Reserves (settled).** Two reserves were promoted to the evaluation set
-  (R03→E52, R07→E51) and `R10` was retired (near-duplicate of the active
-  `E39`). `R01` and `R05` repeat events that failed the ≥3-story rule as `E38`
-  and `E44` (the San Diego State–Creighton game and the Harvard/Claudine Gay
-  testimony), so they would likely fail the same rule. **Five usable reserves
-  remain** (R02, R04, R06, R08, R09).
-- **Query months.** The 50 evaluation queries cover **19** of the 24 months.
-  Five months have no evaluation query: **2023-02, 2023-06, 2023-11, 2024-03,
-  2024-10** (2023-02 lost E01/E02 in the replacement round); this is a
-  coverage limitation.
-- **The 2-story bucket is exploratory.** Only E17, E23 and E30, and they are
-  outside the 47-query core; the "harmful for 2-story events" observation is
-  therefore exploratory, not a tested result.
-- **Coverage metrics on 47 queries.** α-nDCG and cluster recall run on the 47
-  queries with ≥3 relevant stories, with a sensitivity check on all 50; nDCG
-  uses all 50. E17, E23 and E30 have 2 stories, and five queries sit at exactly
-  3 with no spare.
-- **Replacements were chosen from the judgments, never from system results**, so
-  the query set is not biased toward any system.
-- **Single main grader.** All 829 main rows were graded by one person; reliability
-  comes from the 150-row independent second pass (κ = 0.817).
-- **First double pass discarded** (κ = 1.000, not independent); see the
-  reliability note above.
-- **Story definition and metric alignment (circularity).** The evaluation defines
-  a story by near-duplicate text groups (MinHash clusters plus the annotators'
-  `same_as` merges), and the story cap removes the same kind of duplicates, so
-  the cap is aligned with the metric by design. The small oracle gap (0.04–0.06
-  StRecall) is partly that alignment, not only the quality of the online
-  detection. The human evidence that the groups really are single stories is the
-  cluster-precision check (30 sampled groups × 3 members) in the write-up.
-- **Only λ is tuned.** The plan said to tune λ and m on the pilot; m is fixed at
-  m = 2 in advance (m = 1 and m = 3 as an ablation) because ten pilot queries
-  cannot support two tuned parameters. The λ grid is flat, so the pre-registered
-  rule selects λ = 0; earliness is reported as a null result.
-- **LSH banding in P2 clustering (known limitation).** `MinHashLSH(threshold=0.8,
-  num_perm=128)` makes datasketch choose **b=9, r=13**, which finds only
-  **~40 %** of pairs at similarity 0.8 (about 60 % missed; ~93 % found at 0.9):
-  some near-duplicates stayed in separate clusters.
-  The annotators' 139 `same_as` merges partly compensate, and the story-level
-  qrels use those merges, but the raw cluster counts are slightly inflated.
-  Re-clustering now would change every cluster id and invalidate the judgments,
-  so it is left as future work; the fix is to pass `b`/`r` explicitly (e.g.
-  b=32, r=4) or lower the threshold. The online story cap does **not** use LSH
-  for this reason (exact Jaccard on the small candidate list).
+1. **Cross-encoder base.** The document specifies S3 reranking the top-100 of
+   **dense (S2)**. The final system reranks the **BM25 (S1)** top-100. Reason:
+   the judged pool was built with the BM25 base, and reranking dense pulls more
+   unjudged clusters into the top 10 under the story cap — 53 unjudged slots
+   (10.8 % of top-10 slots, 51 clusters) versus 43 (8.8 %, 42 clusters) with
+   BM25. Unjudged documents count as non-relevant, so the dense base would
+   depress S3's capped scores without new judging. `run_all.py --ce-base dense`
+   implements the document's setting if a small pooling round is run later.
+2. **Story-cap similarity.** The document says MinHash over title + first 800
+   characters; the final implementation uses exact Jaccard on 5-gram shingle
+   sets over the same text. Reason: the LSH banding reported below finds only
+   about 40 % of pairs at similarity 0.8, so MinHash would silently miss copies;
+   exact Jaccard is affordable on a 50-candidate list.
+3. **Outlet-cap range.** The document specifies "at most 1–2 articles per
+   hostname". The final analysis reports **m = 1, 2, 3** with **m = 2** as the
+   pre-specified default; m = 3 lies outside the document's range and is an
+   ablation.
+4. **Query set.** The document plans 60 queries (10 pilot + 50 evaluation). The
+   final set contains 70 authored queries: the 60 active plus **10 reserves**,
+   and 8 evaluation queries were **replaced by E51–E58** (two promoted reserves
+   and six new events) after the first annotation round; 8 were dropped and one
+   reserve was retired. The evaluation set is still 50 queries.
+5. **Judgment count.** The document estimates ~900 decisions (750 evaluation +
+   150 pilot). The final pool is **829 main judgments** (718 candidates + 111
+   replacement rows) plus **150 double-judged**, i.e. 979 decisions; the pilot
+   judgments are separate.
+6. **Pilot pool.** The document says all four systems are run before judging; the
+   **pilot** pool used S1/S2 only (it is used only for tuning). The final pool
+   used S1–S4 as specified.
+
+Five usable reserves remain (R02, R04, R06, R08, R09). R01 and R05 repeat events
+that failed the ≥3-story rule as E38 and E44, and R10 was retired as a
+near-duplicate of the active E39.
+
+### Additions not in the design document
+
+- Metrics added: **Judged@10**, **EffectiveSources@10**, **EarliestRank**.
+- **Coverage metrics on the 47-query core** (α-nDCG, story recall, redundancy);
+  nDCG uses all 50. The document does not say which queries each metric covers.
+- A **seed blocklist** for template pages (price pages, "Today in History",
+  betting odds, gift guides), applied to seed selection only.
+
+### Validation from the design document
+
+- **Cohen's κ:** done, **κ = 0.817** (quadratic 0.905, 90.7 % agreement) on 150
+  independently double-judged rows. The first double pass returned κ = 1.000 and
+  was discarded as not independent; the reported value is from the blind re-run.
+- **Grade-1 ambiguity rate:** **20.9 %** of the 829 main judgments (173 are
+  grade 1). Sensitivity with grade 1 counted as relevant
+  (`results/qrels/qrels_doc_grade1.csv`): nDCG rises for every system (BM25
+  0.888 → 0.955; story cap 0.740 → 0.858) and α-nDCG rises as well (BM25 0.576 →
+  0.590; story cap 0.712 → 0.784). The cap's coverage gain and its nDCG cost both
+  persist, so the conclusions do not depend on how grade 1 is treated.
+- **Cluster-precision check:** **not yet judged.** `scripts/cluster_precision.py`
+  samples 30 clusters × 3 members into `queries/cluster_precision_sheet.csv`; a
+  person fills the `same_story` column (y/n) and runs `--score`. This is the
+  remaining human step, and it is reported as pending rather than done.
+- **Latency:** median of 5 runs on the same machine; GPU and CPU reported
+  separately.
+
+### Limitations
+
+- **LSH banding.** `MinHashLSH(threshold=0.8, num_perm=128)` makes datasketch
+  choose **b = 9, r = 13**, which finds only **~40 %** of pairs at similarity 0.8
+  (about 60 % missed; ~93 % found at 0.9). Some near-duplicates stayed in
+  separate clusters; the annotators' 139 `same_as` merges partly compensate.
+  Re-clustering would change every cluster id and invalidate the judgments, so it
+  is left as future work (fix: explicit b/r, e.g. b = 32, r = 4). The online
+  story cap does not use LSH for this reason.
+- **publish_date noise.** Measured on the 170,781 articles: **9.3 %** have a
+  missing or implausible publication date (missing 0.04 %, publish after crawl
+  1.9 %, the rest more than 30 days before the crawl). The design document's 6 %
+  is too low for this sample. `warc_date` is the fallback.
+- **19 of 24 months** have an evaluation query; 2023-02, 2023-06, 2023-11,
+  2024-03 and 2024-10 are unused.
+- **Single main grader:** all 829 main rows by one person; reliability comes from
+  the 150-row independent second pass.
+- **Earliness null result:** the document's tuning was done (grid {0, 0.1, 0.25,
+  0.5, 1.0} on the pilot); the curve is flat and the pre-registered rule selects
+  λ = 0, because publication dates are day-granular and copies share the day.
+- **Unjudged = non-relevant:** the pool is the top-10 clusters of the four
+  systems; `Judged@10` quantifies the coverage (base ≥ 0.986, cap ≥ 0.908).
+- **Story definition aligned with the cap (circularity):** the metric and the cap
+  use the same near-duplicate notion, so part of the small oracle gap
+  (0.04–0.06 story recall) is by construction.
+- **The 2-story bucket is exploratory:** only E17, E23 and E30, outside the core.
+- **Wire-story fragmentation:** some stories split into single-article clusters;
+  `same_as` merges record this and the qrels use the merged story ids.
+- **EffectiveSources@10:** the raw estimate under the cap is −0.44 (uncorrected
+  CI −0.85 … −0.05) but Holm p = 0.93, so it is reported as no detectable change.
 
 ## Generative AI statement
 
@@ -672,7 +693,7 @@ text and code.
 
 ## Licence and citations
 
-Code: MIT licence (see `LICENSE`), © 2026 Uju Nwokeji, Mehdi Hassan and
+Code: MIT licence (see `LICENSE`), © 2026 Uju Nwokeji, Md Mehedi Hasan and
 Olaniyi Moluga. Data: article text is **not redistributed** (see the Infini-News
 terms); only the manifest and the download code ship with the repo. Models and
 libraries keep their own licences (MiniLM / Sentence-BERT, e5, the MS MARCO
