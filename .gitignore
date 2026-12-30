@@ -15,6 +15,7 @@ results/metrics/*
 !results/metrics/system_metrics.csv
 !results/metrics/system_metrics_per_query.csv
 !results/metrics/lambda_selected.csv
+!results/metrics/cluster_precision.csv
 !results/metrics/analysis_errors.csv
 !results/metrics/analysis_tradeoff.csv
 !results/metrics/analysis_by_event_size.csv
@@ -45,6 +46,7 @@ env/
 .DS_Store
 
 # query artifacts with article titles/snippets
+queries/cluster_precision_sheet.csv
 queries/seed_candidates.csv
 queries/candidates*.csv
 
