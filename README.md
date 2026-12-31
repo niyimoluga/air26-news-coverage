@@ -237,6 +237,10 @@ Median latency per query (L40S, 3 months, 100 candidates):
 The cross-encoder is ~10x slower than dense retrieval because it scores 100
 query-document pairs per query; the hybrid number includes both base runs plus fusion.
 
+These pilot numbers are from the 3-month run; `results/runs/` now holds the
+60-query run. Regenerate the pilot into a separate folder with
+`bash scripts/04_retrieval.sh --months 2023-01,2023-06,2024-01 --out-dir results/runs_pilot`.
+
 ## Multi-month notes
 
 Each query is retrieved **only from its own month's pool**. Clustering is done
