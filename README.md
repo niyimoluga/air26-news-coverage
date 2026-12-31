@@ -365,15 +365,16 @@ not assumed.
 
 | Output | Rows | Content |
 |---|---|---|
-| `results/qrels/story_map.csv` | 710 | cluster → story id + original and resolved grade |
+| `results/qrels/story_map.csv` | 710 | cluster–query pair → story id + original and resolved grade |
 | `results/qrels/qrels_doc.csv` | 2,090 | query_id, iteration (= story id), doc_id, relevance |
-| `results/qrels/qrels_doc_grade1.csv` | 2,681 | sensitivity: grade 1 also counts as relevant |
+| `results/qrels/qrels_doc_grade1.csv` | 2,280 | sensitivity: grade 1 also counts as relevant |
+| `results/qrels/qrels_doc_judged.csv` | 2,461 | all judged stories with their grade (for Judged@10) |
 
 Rules: `same_as` links are merged with union-find, the story id is the smallest
 cluster id in the group, a merged group takes the maximum grade (0 conflicts on
-the current data), and every document of a relevant story is relevant. 710
-judged clusters collapse to **581 stories** across the 50 queries; median 38
-relevant docs per query. Unjudged clusters are simply absent (non-relevant).
+the current data), and every document of a relevant story is relevant. The 710
+judged cluster–query pairs (672 distinct clusters) collapse to **581 stories**
+across the 50 queries; median 38 relevant docs per query. Unjudged clusters are simply absent (non-relevant).
 
 **Column names matter:** ir_measures rejects the short `qid`/`rel` aliases and
 needs `query_id`, `doc_id`, `relevance` (+ `iteration`). `src/eval/metrics.py`
@@ -633,15 +634,30 @@ near-duplicate of the active E39.
   independently double-judged rows. The first double pass returned κ = 1.000 and
   was discarded as not independent; the reported value is from the blind re-run.
 - **Grade-1 ambiguity rate:** **20.9 %** of the 829 main judgments (173 are
-  grade 1). Sensitivity with grade 1 counted as relevant
-  (`results/qrels/qrels_doc_grade1.csv`): nDCG rises for every system (BM25
-  0.888 → 0.955; story cap 0.740 → 0.858) and α-nDCG rises as well (BM25 0.576 →
-  0.590; story cap 0.712 → 0.784). The cap's coverage gain and its nDCG cost both
-  persist, so the conclusions do not depend on how grade 1 is treated.
-- **Cluster-precision check:** **not yet judged.** `scripts/cluster_precision.py`
-  samples 30 clusters × 3 members into `queries/cluster_precision_sheet.csv`; a
-  person fills the `same_story` column (y/n) and runs `--score`. This is the
-  remaining human step, and it is reported as pending rather than done.
+  grade 1). Under grade 1 every one of the 50 queries has at least three
+  relevant stories, so the sensitivity is read on **all 50 queries** (the main
+  table's coverage metrics use the 47-query core; its base α-nDCG values there
+  are 0.559 / 0.546 / 0.595 / 0.577). Values below are n = 50:
+
+  | System | nDCG base → grade 1 | α-nDCG base → grade 1 | nDCG cap → grade 1 | α-nDCG cap → grade 1 |
+  |---|---|---|---|---|
+  | BM25 | 0.888 → 0.955 | 0.576 → 0.590 | 0.740 → 0.858 | 0.712 → 0.784 |
+  | Dense | 0.906 → 0.973 | 0.557 → 0.570 | 0.737 → 0.843 | 0.682 → 0.750 |
+  | Cross-encoder | 0.921 → 0.981 | 0.600 → 0.607 | 0.763 → 0.884 | 0.730 → 0.803 |
+  | Hybrid | 0.931 → 0.980 | 0.595 → 0.588 | 0.781 → 0.895 | 0.735 → 0.802 |
+
+  The cap's α-nDCG gain grows under grade 1 (BM25 +0.136 → +0.194) and its nDCG
+  cost shrinks (−0.148 → −0.097), so its coverage gain and its relevance cost
+  both persist: the conclusions do not depend on how grade 1 is treated.
+- **Cluster-precision check:** **pending.** Two 30-group sheets are generated
+  (`scripts/cluster_precision.py`, 3 members per group):
+  `queries/cluster_precision_sheet.csv` (frame `all`: clusters with ≥3
+  documents) and `queries/cluster_precision_sheet_qrels.csv` (frame `qrels`:
+  clusters that are relevant in the final qrels with ≥3 documents — the clusters
+  behind every reported number). A person who did not build the clustering fills
+  `same_story` (y/n; copies and light edits count as the same underlying article,
+  template pages about different places or items do not) and runs `--score` per
+  frame. Reported as pending rather than done.
 - **Latency:** median of 5 runs on the same machine; GPU and CPU reported
   separately.
 
