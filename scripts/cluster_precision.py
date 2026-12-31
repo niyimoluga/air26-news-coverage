@@ -89,7 +89,7 @@ def make(n_groups, per, seed, frame, sheet):
     rows = []
     for i, r in enumerate(pick.itertuples(), 1):
         m = docs[docs["cluster_id"] == r.cluster_id].sample(n=min(per, len(docs[docs["cluster_id"] == r.cluster_id])), random_state=seed)
-        row = {"group": i, "cluster_id": r.cluster_id, "size": r["size"], "hosts": r["hosts"]}
+        row = {"group": i, "cluster_id": r.cluster_id, "size": int(r.size), "hosts": int(r.hosts)}
         for j, d in enumerate(m.itertuples(), 1):
             row[f"title_{j}"] = clean(d.title, 150)
             row[f"text_{j}"] = clean(d.text, 400)
