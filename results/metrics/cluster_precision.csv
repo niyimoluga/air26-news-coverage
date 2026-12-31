@@ -1,0 +1,2 @@
+groups,same_story,precision,ci_low,ci_high,members_per_group,sample_seed
+30,25,0.8333333333333334,0.6643529481431982,0.9266356575964831,3,42
