@@ -654,7 +654,8 @@ near-duplicate of the active E39.
   cost shrinks (−0.148 → −0.097), so its coverage gain and its relevance cost
   both persist: the conclusions do not depend on how grade 1 is treated.
 - **Cluster-precision check (manual):** **done.** 30 groups × 3 randomly chosen
-  members per frame, judged by one person who did not build the clustering.
+  members per frame, judged by **Md Mehedi Hasan and Olaniyi Moluga**, neither of
+  whom built the clustering.
   **96.7 %** (29/30, Wilson 95 % CI 83.3–99.4 %) for the clusters that are
   relevant in the final qrels; **83.3 %** (25/30, CI 66.4–92.7 %) for random
   clusters with ≥3 documents. In the all-clusters frame, four of the five
@@ -664,9 +665,10 @@ near-duplicate of the active E39.
   not used in the qrels. The one qrels-frame failure is a 3-document single-host
   cluster with unrelated texts, used as a relevant story by E03 and E52;
   excluding it changes α-nDCG by at most 0.001 and story recall by at most 0.002,
-  so no conclusion changes. Limits: one judge, 30 groups per frame, clusters with
-  ≥3 documents only; this measures precision, not recall (the LSH limitation
-  covers recall).
+  so no conclusion changes. Limits: two judges, 30 groups per frame, clusters
+  with ≥3 documents only; each sheet carries one label per group, so no
+  inter-annotator agreement is reported for this check; this measures precision,
+  not recall (the LSH limitation covers recall).
 - **Latency:** median of 5 runs on the same machine; GPU and CPU reported
   separately.
 
